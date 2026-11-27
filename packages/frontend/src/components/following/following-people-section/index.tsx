@@ -11,6 +11,7 @@ import {
 import { FollowingPeopleCard } from '@/components/following/following-people-card'
 import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
+import { EmptyState } from '@/components/following/empty-state'
 // constants
 import {
   DEFAULT_FOLLOWING_SCOPE,
@@ -56,41 +57,47 @@ export const FollowingPeopleSection: FC = () => {
   ).slice(0, 10)
   return (
     <Container>
-      <CardSection>
-        <CardWrapper>
-          {peopleList.map((person) => {
-            const type =
-              person.type === 'councilor'
-                ? FollowingPeopleCard.Type.COUNCILOR
-                : FollowingPeopleCard.Type.LEGISLATOR
-            return (
-              <React.Fragment key={person.name}>
-                <TabletAndBelow>
-                  <FollowingPeopleCard
-                    {...person}
-                    type={type}
-                    size={FollowingPeopleCard.Size.S}
-                  />
-                </TabletAndBelow>
-                <DesktopAndAbove>
-                  <FollowingPeopleCard
-                    {...person}
-                    type={type}
-                    size={FollowingPeopleCard.Size.L}
-                  />
-                </DesktopAndAbove>
-              </React.Fragment>
-            )
-          })}
-        </CardWrapper>
-        <SectionFilter activeKey={scope} onChange={setScope} />
-      </CardSection>
-      <SectionPagination
-        currentPage={1}
-        totalPages={10}
-        handleClickPrev={() => {}}
-        handleClickNext={() => {}}
-      />
+      {peopleList.length === 0 ? (
+        <EmptyState emptyType="立委或議員" />
+      ) : (
+        <>
+          <CardSection>
+            <CardWrapper>
+              {peopleList.map((person) => {
+                const type =
+                  person.type === 'councilor'
+                    ? FollowingPeopleCard.Type.COUNCILOR
+                    : FollowingPeopleCard.Type.LEGISLATOR
+                return (
+                  <React.Fragment key={person.name}>
+                    <TabletAndBelow>
+                      <FollowingPeopleCard
+                        {...person}
+                        type={type}
+                        size={FollowingPeopleCard.Size.S}
+                      />
+                    </TabletAndBelow>
+                    <DesktopAndAbove>
+                      <FollowingPeopleCard
+                        {...person}
+                        type={type}
+                        size={FollowingPeopleCard.Size.L}
+                      />
+                    </DesktopAndAbove>
+                  </React.Fragment>
+                )
+              })}
+            </CardWrapper>
+            <SectionFilter activeKey={scope} onChange={setScope} />
+          </CardSection>
+          <SectionPagination
+            currentPage={1}
+            totalPages={10}
+            handleClickPrev={() => {}}
+            handleClickNext={() => {}}
+          />
+        </>
+      )}
     </Container>
   )
 }

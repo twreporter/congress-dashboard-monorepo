@@ -7,6 +7,7 @@ import mq from '@twreporter/core/lib/utils/media-query'
 import { FollowingArticleCard } from '@/components/following/following-article-card'
 import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
+import { EmptyState } from '@/components/following/empty-state'
 // constants
 import {
   DEFAULT_FOLLOWING_SCOPE,
@@ -52,24 +53,30 @@ export const FollowingSpeechSection: FC = () => {
   ).slice(0, 10)
   return (
     <Container>
-      <CardSection>
-        <CardWrapper>
-          {speechList.map((speech, index) => (
-            <FollowingArticleCard
-              key={index}
-              {...speech}
-              type={FollowingArticleCard.Type.SPEECH}
-            />
-          ))}
-        </CardWrapper>
-        <SectionFilter activeKey={scope} onChange={setScope} />
-      </CardSection>
-      <SectionPagination
-        currentPage={1}
-        totalPages={10}
-        handleClickPrev={() => {}}
-        handleClickNext={() => {}}
-      />
+      {speechList.length === 0 ? (
+        <EmptyState emptyType="發言全文" />
+      ) : (
+        <>
+          <CardSection>
+            <CardWrapper>
+              {speechList.map((speech, index) => (
+                <FollowingArticleCard
+                  key={index}
+                  {...speech}
+                  type={FollowingArticleCard.Type.SPEECH}
+                />
+              ))}
+            </CardWrapper>
+            <SectionFilter activeKey={scope} onChange={setScope} />
+          </CardSection>
+          <SectionPagination
+            currentPage={1}
+            totalPages={10}
+            handleClickPrev={() => {}}
+            handleClickNext={() => {}}
+          />
+        </>
+      )}
     </Container>
   )
 }

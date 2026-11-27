@@ -1,5 +1,6 @@
 'use client'
 import React, { type FC } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import styled from 'styled-components'
 // @twreporter
@@ -97,9 +98,27 @@ const ButtonContainer = styled.div`
   padding: 0 16px 0 12px;
 `
 
-const EmptyState = styled(P1)`
-  padding: 0 16px;
-  color: ${colorGrayscale.gray800};
+const EmptyState = styled.div`
+  width: 100%;
+  height: 341px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`
+
+const EmptyStateText = styled(P1)`
+  color: ${colorGrayscale.gray700};
+`
+
+const EmptyStateLinkContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+`
+
+const EmptyStateLink = styled(Link)`
+  color: ${colorGrayscale.gray700};
+  text-decoration: underline;
 `
 
 const TYPE = {
@@ -165,7 +184,18 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
           </ButtonContainer>
         </>
       ) : (
-        <EmptyState text="目前尚無追蹤的項目" />
+        <EmptyState>
+          <EmptyStateText
+            text={`你還沒有追蹤任何「${
+              type === TYPE.COMBO ? '人物 ✕ 議題' : '議題'
+            }」`}
+          />
+          <EmptyStateLinkContainer>
+            <EmptyStateText text="前往" />
+            <EmptyStateLink href="/">首頁</EmptyStateLink>
+            <EmptyStateText text="探索更多內容" />
+          </EmptyStateLinkContainer>
+        </EmptyState>
       )}
     </Container>
   )

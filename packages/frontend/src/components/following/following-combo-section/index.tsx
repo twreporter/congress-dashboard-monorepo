@@ -7,6 +7,7 @@ import mq from '@twreporter/core/lib/utils/media-query'
 import { FollowingTopicCard } from '@/components/following/following-topic-card'
 import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
+import { EmptyState } from '@/components/following/empty-state'
 // constants
 import {
   DEFAULT_FOLLOWING_SCOPE,
@@ -53,28 +54,34 @@ export const FollowingComboSection: FC = () => {
   return (
     <Container>
       <CardSection>
-        <CardWrapper>
-          {comboList.map((combo, index) => (
-            <FollowingTopicCard
-              key={index}
-              {...combo}
-              topicType={FollowingTopicCard.TopicType.COMBO}
-              type={
-                combo.scope === 'local'
-                  ? FollowingTopicCard.Type.LOCAL
-                  : FollowingTopicCard.Type.LEGISLATIVE
-              }
+        {comboList.length === 0 ? (
+          <EmptyState emptyType="「人物 ✕ 議題」" />
+        ) : (
+          <>
+            <CardWrapper>
+              {comboList.map((combo, index) => (
+                <FollowingTopicCard
+                  key={index}
+                  {...combo}
+                  topicType={FollowingTopicCard.TopicType.COMBO}
+                  type={
+                    combo.scope === 'local'
+                      ? FollowingTopicCard.Type.LOCAL
+                      : FollowingTopicCard.Type.LEGISLATIVE
+                  }
+                />
+              ))}
+            </CardWrapper>
+            <SectionFilter activeKey={scope} onChange={setScope} />
+            <SectionPagination
+              currentPage={1}
+              totalPages={10}
+              handleClickPrev={() => {}}
+              handleClickNext={() => {}}
             />
-          ))}
-        </CardWrapper>
-        <SectionFilter activeKey={scope} onChange={setScope} />
+          </>
+        )}
       </CardSection>
-      <SectionPagination
-        currentPage={1}
-        totalPages={10}
-        handleClickPrev={() => {}}
-        handleClickNext={() => {}}
-      />
     </Container>
   )
 }

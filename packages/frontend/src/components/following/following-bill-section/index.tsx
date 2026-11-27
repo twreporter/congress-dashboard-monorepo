@@ -6,6 +6,7 @@ import mq from '@twreporter/core/lib/utils/media-query'
 // components
 import { FollowingArticleCard } from '@/components/following/following-article-card'
 import { SectionPagination } from '@/components/following/section-pagination'
+import { EmptyState } from '@/components/following/empty-state'
 // mock data
 import { MOCK_BILL_LIST } from '@/components/following/mock-data'
 
@@ -42,23 +43,29 @@ export const FollowingBillSection: FC = () => {
   const billList = MOCK_BILL_LIST.slice(0, 10)
   return (
     <Container>
-      <CardSection>
-        <CardWrapper>
-          {billList.map((bill, index) => (
-            <FollowingArticleCard
-              key={index}
-              {...bill}
-              type={FollowingArticleCard.Type.BILL}
-            />
-          ))}
-        </CardWrapper>
-      </CardSection>
-      <SectionPagination
-        currentPage={1}
-        totalPages={10}
-        handleClickPrev={() => {}}
-        handleClickNext={() => {}}
-      />
+      {billList.length === 0 ? (
+        <EmptyState emptyType="議案" />
+      ) : (
+        <>
+          <CardSection>
+            <CardWrapper>
+              {billList.map((bill, index) => (
+                <FollowingArticleCard
+                  key={index}
+                  {...bill}
+                  type={FollowingArticleCard.Type.BILL}
+                />
+              ))}
+            </CardWrapper>
+          </CardSection>
+          <SectionPagination
+            currentPage={1}
+            totalPages={10}
+            handleClickPrev={() => {}}
+            handleClickNext={() => {}}
+          />
+        </>
+      )}
     </Container>
   )
 }
