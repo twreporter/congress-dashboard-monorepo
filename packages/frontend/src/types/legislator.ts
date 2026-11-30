@@ -14,6 +14,7 @@ export type LegislatorBase = {
 }
 
 export type Legislator = {
+  id: string
   proposalSuccessCount?: number
   party: {
     name: string

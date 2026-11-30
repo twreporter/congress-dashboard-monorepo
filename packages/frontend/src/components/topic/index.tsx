@@ -133,6 +133,15 @@ const Topic: React.FC<TopicPageProps> = ({
         currentMeetingTerm={currentMeetingTerm}
         filterCount={filterCount}
         onFilterClick={openFilter}
+        followTarget={{
+          kind: 'combo',
+          title: topic.title,
+          combo: 'topic',
+          params: {
+            topicSlug: topic.slug,
+            meetingTerm: currentMeetingTerm,
+          },
+        }}
       >
         <DesktopList>
           <TopicListContainer>

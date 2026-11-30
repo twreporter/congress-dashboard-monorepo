@@ -49,7 +49,20 @@ const CouncilTopicPage: FC<TopicPageProps> = ({
 
   return (
     <>
-      <ContentPageLayout title={pageTitle} subtitle={councilMeetingText}>
+      <ContentPageLayout
+        title={pageTitle}
+        subtitle={councilMeetingText}
+        followTarget={{
+          kind: 'combo',
+          title: topic.title,
+          combo: 'councilTopic',
+          params: {
+            councilTopicSlug: topic.slug,
+            city: councilMeeting.city,
+            meetingTerm: councilMeeting.term,
+          },
+        }}
+      >
         <DesktopList>
           <TopicListContainer>
             <TopicList

@@ -11,6 +11,7 @@ export type CouncilorMemberMeta = {
 export type CouncilorType = MemberType
 
 export type CouncilorMemberData = {
+  id: string
   type: CouncilorType
   constituency?: number
   administrativeDistrict?: string[]

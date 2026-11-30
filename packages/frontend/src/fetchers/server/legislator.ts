@@ -103,6 +103,7 @@ export const fetchLegislator = async ({
   const query = `
     query LegislativeYuanMembers($where: LegislativeYuanMemberWhereInput!) {
       legislativeYuanMembers(where: $where) {
+        id
         proposalSuccessCount
         party {
           name

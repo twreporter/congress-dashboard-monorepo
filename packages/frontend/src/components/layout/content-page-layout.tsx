@@ -4,12 +4,15 @@ import styled from 'styled-components'
 // @twreporter
 import { colorGrayscale } from '@twreporter/core/lib/constants/color'
 import mq from '@twreporter/core/lib/utils/media-query'
-import { H1, H5 } from '@twreporter/react-components/lib/text/headline'
+import { H5 } from '@twreporter/react-components/lib/text/headline'
 import { P1 } from '@twreporter/react-components/lib/text/paragraph'
 import { TabletAndAbove } from '@twreporter/react-components/lib/rwd'
 // components
 import FilterButton from '@/components/button/filter-button'
 import { Gap } from '@/components/skeleton'
+import PageTitleWithFollow from '@/components/layout/page-title-with-follow'
+// hooks
+import type { FollowTarget } from '@/hooks/use-follow'
 // utils
 import { notoSerif } from '@/utils/font'
 // context
@@ -86,11 +89,6 @@ const FilterBar = styled.div`
     width: 100%;
     justify-content: space-between;
   `}
-`
-
-const PageTitle = styled(H1)`
-  color: ${colorGrayscale.gray900};
-  font-family: ${notoSerif.style.fontFamily} !important;
 `
 
 const P1Gray700 = styled(P1)`
@@ -177,6 +175,7 @@ type ContentPageLayoutProps = {
   currentMeetingTerm: number
   filterCount: number
   onFilterClick: () => void
+  followTarget?: FollowTarget
 }
 
 const ContentPageLayout: React.FC<ContentPageLayoutProps> = ({
@@ -185,6 +184,7 @@ const ContentPageLayout: React.FC<ContentPageLayoutProps> = ({
   currentMeetingTerm,
   filterCount,
   onFilterClick,
+  followTarget,
 }) => {
   const { setTabElement, isHeaderHidden } = useScrollContext()
   const leadingRef = useRef<HTMLDivElement>(null)
@@ -235,7 +235,7 @@ const ContentPageLayout: React.FC<ContentPageLayoutProps> = ({
       </FunctionBarWrapper>
       <Container>
         <LeadingContainer ref={leadingRef}>
-          <PageTitle text={title} />
+          <PageTitleWithFollow title={title} followTarget={followTarget} />
           <FilterBar onClick={onFilterClick}>
             <P1Gray700
               text={`第${currentMeetingTerm}屆｜${sessionDisplay}會期`}

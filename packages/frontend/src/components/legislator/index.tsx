@@ -157,6 +157,12 @@ const Legislator: React.FC<LegislatorProps> = ({
         currentMeetingTerm={currentMeetingTerm}
         filterCount={filterCount}
         onFilterClick={openFilter}
+        followTarget={{
+          kind: 'member',
+          title: legislator.name,
+          type: 'legislativeYuanMember',
+          targetId: legislatorData.id,
+        }}
       >
         <DesktopContainer>
           <DesktopAsideLeft>

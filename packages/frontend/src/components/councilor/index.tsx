@@ -53,6 +53,12 @@ const Councilor: React.FC<CouncilorProps> = ({
         subtitle={`${CITY_LABEL[councilor.councilMeeting.city]}議會 | 第${
           councilor.councilMeeting.term
         }屆`}
+        followTarget={{
+          kind: 'member',
+          title: councilor.name,
+          type: 'councilMember',
+          targetId: councilorData.id,
+        }}
       >
         <DesktopContainer>
           <DesktopAsideLeft>
