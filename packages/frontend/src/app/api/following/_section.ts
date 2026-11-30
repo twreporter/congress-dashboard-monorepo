@@ -7,6 +7,7 @@ import {
 } from '@twreporter/congress-dashboard-shared/lib/constants/legislative-yuan-member'
 import { getImageLink } from '@/fetchers/utils'
 import { formatAdministrativeDistrict } from '@/utils/councilor'
+import { InternalRoutes } from '@/constants/routes'
 import { cmsGraphQL, getFollowingType, listFollowing } from './_lib'
 import { getCombo, listComboFollowing } from './_combo'
 // types
@@ -223,11 +224,13 @@ type Person = Image & { name: string; slug: string }
 
 type TopicLegislatorRow = Row &
   SessionScoped & {
+    source?: string | null
     topic: { title: string; slug: string }
     legislator: Person
     legislativeMeeting: Term
   }
 type CouncilTopicCouncilorRow = Row & {
+  source?: string | null
   councilTopic: { title: string; slug: string }
   councilor: Person
   councilMeeting: CouncilMeeting
@@ -241,16 +244,17 @@ type CouncilTopicRow = Row & {
   councilTopic: { title: string; slug: string }
   councilMeeting: CouncilMeeting
 }
-type LegislatorRow = Row & {
-  legislativeYuanMember: {
-    id: string
-    type: keyof typeof LEGISLATOR_TYPE_LABEL
-    constituency?: string | null
-    legislativeMeeting: Term
-    legislator: Person
-    party: Image
+type LegislatorRow = Row &
+  SessionScoped & {
+    legislativeYuanMember: {
+      id: string
+      type: keyof typeof LEGISLATOR_TYPE_LABEL
+      constituency?: string | null
+      legislativeMeeting: Term
+      legislator: Person
+      party: Image
+    }
   }
-}
 type CouncilMemberRow = Row & {
   councilMember: {
     id: string
@@ -264,6 +268,7 @@ type CouncilMemberRow = Row & {
 }
 type SpeechRow = Row & {
   speech: {
+    slug: string
     title: string
     date?: string | null
     summaryFallback?: string | null
@@ -271,6 +276,7 @@ type SpeechRow = Row & {
   }
 }
 type CouncilArticle = {
+  slug: string
   title: string
   date?: string | null
   summaryFallback?: string | null
@@ -306,6 +312,41 @@ const formatDate = (date?: string | null) => {
 
 const names = (list: ({ name?: string } | null | undefined)[]) =>
   list.map((item) => item?.name).filter((name): name is string => Boolean(name))
+
+// ---------------------------------------------------------------------------
+// Links to the page a following refers to
+// ---------------------------------------------------------------------------
+
+const segment = (slug: string) => encodeURIComponent(slug)
+
+// 立法院 pages show one term, optionally narrowed down to some sessions. A
+// follow of all sessions carries no session filter.
+const legislativeHref = (
+  path: string,
+  term: number,
+  { allSessions, sessions }: SessionScoped
+) => {
+  const params = new URLSearchParams({ meetingTerm: String(term) })
+  const sessionTerms = (sessions ?? [])
+    .map((session) => session.term)
+    .sort((a, b) => a - b)
+  if (allSessions === false && sessionTerms.length > 0) {
+    params.set('sessionTerm', JSON.stringify(sessionTerms))
+  }
+  return `${path}?${params}`
+}
+
+const legislatorHref = (slug: string, term: number, scope: SessionScoped) =>
+  legislativeHref(`${InternalRoutes.Legislator}/${segment(slug)}`, term, scope)
+
+const topicHref = (slug: string, term: number, scope: SessionScoped) =>
+  legislativeHref(`${InternalRoutes.Topic}/${segment(slug)}`, term, scope)
+
+const councilorHref = (city: string, slug: string) =>
+  `${InternalRoutes.Councilor(segment(city))}/${segment(slug)}`
+
+const councilTopicHref = (city: string, slug: string) =>
+  `${InternalRoutes.CouncilTopic(segment(city))}/${segment(slug)}`
 
 // ---------------------------------------------------------------------------
 // Row -> stat query & UI model
@@ -415,6 +456,11 @@ const toInfo = (
         title: `${r.legislator.name} ✕ ${r.topic.title}`,
         description: `第 ${r.legislativeMeeting.term} 屆｜${formatSessions(r)}`,
         createdAt: r.createdAt,
+        // The pair opens on the page it was followed from.
+        href:
+          r.source === 'legislator'
+            ? legislatorHref(r.legislator.slug, r.legislativeMeeting.term, r)
+            : topicHref(r.topic.slug, r.legislativeMeeting.term, r),
         ...stats,
       }
     }
@@ -425,6 +471,7 @@ const toInfo = (
         title: r.topic.title,
         description: `第 ${r.legislativeMeeting.term} 屆｜${formatSessions(r)}`,
         createdAt: r.createdAt,
+        href: topicHref(r.topic.slug, r.legislativeMeeting.term, r),
         ...stats,
       }
     }
@@ -437,6 +484,10 @@ const toInfo = (
         createdAt: r.createdAt,
         scope: 'local',
         district: cityLabel(r.councilMeeting.city),
+        href:
+          r.source === 'councilor'
+            ? councilorHref(r.councilMeeting.city, r.councilor.slug)
+            : councilTopicHref(r.councilMeeting.city, r.councilTopic.slug),
         ...stats,
       }
     }
@@ -449,6 +500,7 @@ const toInfo = (
         createdAt: r.createdAt,
         scope: 'local',
         district: cityLabel(r.councilMeeting.city),
+        href: councilTopicHref(r.councilMeeting.city, r.councilTopic.slug),
         ...stats,
       }
     }
@@ -469,6 +521,11 @@ const toPeople = (
     return {
       id: `legislator-${id}`,
       type: 'legislator',
+      href: legislatorHref(
+        member.legislator.slug,
+        member.legislativeMeeting.term,
+        row as LegislatorRow
+      ),
       avatar: getImageLink(member.legislator),
       party: getImageLink(member.party),
       name: member.legislator.name,
@@ -485,6 +542,7 @@ const toPeople = (
   return {
     id: `councilor-${id}`,
     type: 'councilor',
+    href: councilorHref(member.city, member.councilor.slug),
     avatar: getImageLink(member.councilor),
     party: getImageLink(member.party),
     name: member.councilor.name,
@@ -507,6 +565,7 @@ const toArticle = (name: SourceName, row: Row): FollowingArticle => {
     return {
       id: `speech-${id}`,
       type: 'speech',
+      href: `${InternalRoutes.Speech}/${segment(speech.slug)}`,
       place: '立法院',
       title: speech.title,
       summary: speech.summaryFallback ?? '',
@@ -523,6 +582,9 @@ const toArticle = (name: SourceName, row: Row): FollowingArticle => {
   return {
     id: `${name}-${id}`,
     type: isBill ? 'bill' : 'speech',
+    href: `${
+      isBill ? InternalRoutes.Bill : InternalRoutes.CouncilSpeech
+    }/${segment(article.slug)}`,
     place: `${cityLabel(article.councilMeeting.city)}議會`,
     title: article.title,
     summary: article.summaryFallback ?? '',

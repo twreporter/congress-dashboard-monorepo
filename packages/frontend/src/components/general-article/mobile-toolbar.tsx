@@ -18,6 +18,7 @@ import {
   Report,
   Switch,
   Source,
+  Bookmark,
 } from '@twreporter/react-components/lib/icon'
 // components
 import TabBarButton from '@/components/button/tab-bar-button'
@@ -27,6 +28,8 @@ import toastr from '@/utils/toastr'
 import { Direction } from '@/components/general-article/constants'
 // util
 import { openFeedback } from '@/utils/feedback'
+// hooks
+import { useFollow, type FollowTarget } from '@/hooks/use-follow'
 
 // styles
 export const MobileToolbarContainer = styled.div<{
@@ -133,6 +136,33 @@ export const ShareButton: React.FC<ShareButtonProps> = ({ context }) => {
       <IconWithTextButton
         text="分享"
         iconComponent={<Share releaseBranch={releaseBranch} />}
+        hideText={hideText}
+      />
+    </ButtonContainer>
+  )
+}
+
+type FollowButtonProps = {
+  target: FollowTarget
+  context: React.Context<ToolbarContext>
+}
+
+export const FollowButton: React.FC<FollowButtonProps> = ({
+  target,
+  context,
+}) => {
+  const { hideText } = useContext(context)
+  const { isFollowing, isPending, toggle } = useFollow(target)
+  return (
+    <ButtonContainer onClick={isPending ? undefined : toggle}>
+      <IconWithTextButton
+        text={isFollowing ? '已追蹤' : '立即追蹤'}
+        iconComponent={
+          <Bookmark
+            type={isFollowing ? Bookmark.Type.SAVED : Bookmark.Type.ADD}
+            releaseBranch={releaseBranch}
+          />
+        }
         hideText={hideText}
       />
     </ButtonContainer>
@@ -303,6 +333,8 @@ type SourceMobileToolbarProps = {
   speechSwitch?: Omit<SwitchButtonGroupProps, 'isShow'>
   feedbackEventName: string
   emptySourceMessage: string
+  /** When given, the follow button replaces the share button. */
+  followTarget?: FollowTarget
 }
 
 export const SourceMobileToolbar: React.FC<SourceMobileToolbarProps> = ({
@@ -312,6 +344,7 @@ export const SourceMobileToolbar: React.FC<SourceMobileToolbarProps> = ({
   feedbackEventName,
   speechSwitch,
   emptySourceMessage,
+  followTarget,
 }) => {
   const [buttonGroup, setButtonGroup] = useState<ButtonGroupType>('none')
   const isHidden = scrollStage >= 3
@@ -330,7 +363,14 @@ export const SourceMobileToolbar: React.FC<SourceMobileToolbarProps> = ({
             eventName={feedbackEventName}
             context={MobileToolbarContext}
           />
-          <ShareButton context={MobileToolbarContext} />
+          {followTarget ? (
+            <FollowButton
+              target={followTarget}
+              context={MobileToolbarContext}
+            />
+          ) : (
+            <ShareButton context={MobileToolbarContext} />
+          )}
           {speechSwitch && <SwitchButton />}
           <FontSizeButton
             onClick={onFontSizeChange}
@@ -341,7 +381,9 @@ export const SourceMobileToolbar: React.FC<SourceMobileToolbarProps> = ({
             emptySourceMessage={emptySourceMessage}
             context={MobileToolbarContext}
           />
-          <ShareButtonGroup isShow={buttonGroup === 'share'} />
+          {!followTarget && (
+            <ShareButtonGroup isShow={buttonGroup === 'share'} />
+          )}
           {speechSwitch && (
             <SwitchButtonGroup
               isShow={buttonGroup === 'switch'}
@@ -414,6 +456,8 @@ type MobileToolbarProps = {
   isFirstSpeech: boolean
   onSwitchClick: (direction: Direction) => void
   scrollStage: number
+  /** When given, the follow button replaces the share button. */
+  followTarget?: FollowTarget
 }
 const MobileToolbar: React.FC<MobileToolbarProps> = ({
   onFontSizeChange,
@@ -422,6 +466,7 @@ const MobileToolbar: React.FC<MobileToolbarProps> = ({
   isFirstSpeech,
   onSwitchClick,
   scrollStage,
+  followTarget,
 }) => {
   const [buttonGroup, setButtonGroup] = useState<ButtonGroupType>('none')
   const isHidden = scrollStage >= 3
@@ -440,14 +485,23 @@ const MobileToolbar: React.FC<MobileToolbarProps> = ({
             eventName="speech mobile toolbar"
             context={MobileToolbarContext}
           />
-          <ShareButton context={MobileToolbarContext} />
+          {followTarget ? (
+            <FollowButton
+              target={followTarget}
+              context={MobileToolbarContext}
+            />
+          ) : (
+            <ShareButton context={MobileToolbarContext} />
+          )}
           <SwitchButton />
           <FontSizeButton
             onClick={onFontSizeChange}
             context={MobileToolbarContext}
           />
           <IVODButton link={iVODLink} />
-          <ShareButtonGroup isShow={buttonGroup === 'share'} />
+          {!followTarget && (
+            <ShareButtonGroup isShow={buttonGroup === 'share'} />
+          )}
           <SwitchButtonGroup
             isShow={buttonGroup === 'switch'}
             onSwitchClick={onSwitchClick}

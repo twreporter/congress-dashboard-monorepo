@@ -28,6 +28,7 @@ import {
   ControlTabTitle,
   ControlItems,
   IvodBlock,
+  FollowAndSource,
   IvodSwitchBlock,
   IvodSwitchButtonContainer,
   P1Gray600,
@@ -46,6 +47,7 @@ import AsideToolbar from '@/components/bill/aside-toolbar'
 import SpeechSummary from '@/components/general-article/summary'
 import SeparationCurve from '@/components/general-article/separation-curve'
 import CustomPillButton from '@/components/button/pill-button'
+import FollowPillButton from '@/components/general-article/follow-pill-button'
 import DonationBox from '@/components/about/donation-box'
 import NewDonationBox from '@/components/about/new-donation-box'
 // context
@@ -215,11 +217,21 @@ const CouncilSpeechPage: React.FC<CouncilSpeechPageProps> = ({
         <SpeechTitle title={title} />
         <DesktopAndAboveWithFlex>
           <IvodBlock>
-            <CustomPillButton
-              onClick={openSourceLink}
-              leftIconComponent={<Source releaseBranch={releaseBranch} />}
-              text={'資料來源'}
-            />
+            <FollowAndSource>
+              <FollowPillButton
+                target={{
+                  kind: 'member',
+                  type: 'councilSpeech',
+                  targetId: speech.id,
+                  title,
+                }}
+              />
+              <CustomPillButton
+                onClick={openSourceLink}
+                leftIconComponent={<Source releaseBranch={releaseBranch} />}
+                text={'資料來源'}
+              />
+            </FollowAndSource>
             <IvodSwitchBlock>
               <P1Gray600 weight={P1.Weight.BOLD} text="質詢片段切換" />
               <IvodSwitchButtonContainer>
@@ -289,6 +301,12 @@ const CouncilSpeechPage: React.FC<CouncilSpeechPageProps> = ({
           }}
           feedbackEventName="council speech mobile toolbar"
           emptySourceMessage="此逐字稿沒有資料來源"
+          followTarget={{
+            kind: 'member',
+            type: 'councilSpeech',
+            targetId: speech.id,
+            title,
+          }}
         />
       </TabletAndBelow>
     </ArticleContainer>

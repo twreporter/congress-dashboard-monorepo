@@ -8,6 +8,8 @@ export type FollowingInfo = {
   createdAt: string
   scope?: FollowingInstitution
   district?: string
+  // Page the card opens.
+  href: string
   // The following API does not provide these yet; cards hide them when absent.
   billCount?: number
   speechCount?: number
@@ -24,6 +26,8 @@ export type FollowingPeople = {
   createdAt: string
   destrict?: string
   latestDate?: string
+  // Page the card opens.
+  href: string
 }
 
 export type FollowingArticle = {
@@ -36,4 +40,6 @@ export type FollowingArticle = {
   date: string
   createdAt: string
   scope?: FollowingInstitution
+  // Page the card opens.
+  href: string
 }

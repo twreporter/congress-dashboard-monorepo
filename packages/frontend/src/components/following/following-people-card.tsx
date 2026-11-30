@@ -1,5 +1,6 @@
 'use client'
 import React, { type FC } from 'react'
+import Link from 'next/link'
 import styled, { css } from 'styled-components'
 // @twreporter
 import {
@@ -22,11 +23,13 @@ enum SIZE {
   L = 'l',
 }
 
-const Container = styled.div`
+const Container = styled(Link)`
   width: 100%;
   display: flex;
   flex-direction: row;
   border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
   border: 1px solid ${colorOpacity['black_0.1']};
   background: ${colorGrayscale.white};
   cursor: pointer;
@@ -110,6 +113,7 @@ type FollowingPeopleCardProps = {
   description: string
   latestDate?: string
   destrict?: string
+  href: string
 }
 export const FollowingPeopleCard: FC<FollowingPeopleCardProps> & {
   Type: typeof TYPE
@@ -123,10 +127,11 @@ export const FollowingPeopleCard: FC<FollowingPeopleCardProps> & {
   description,
   latestDate,
   destrict = '',
+  href,
 }) => {
   const titleText = type === TYPE.LEGISLATOR ? '立委' : `議員 | ${destrict}議會`
   return (
-    <Container>
+    <Container href={href}>
       <AvatarContainer>
         <Avatar
           src={avatar}

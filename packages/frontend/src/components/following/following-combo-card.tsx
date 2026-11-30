@@ -70,12 +70,13 @@ const SectionList = styled.div`
   border-bottom: 1px solid ${colorGrayscale.gray200};
 `
 
-const Section = styled.div`
+const Section = styled(Link)`
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 16px;
   border-radius: 4px;
+  text-decoration: none;
   background: rgba(241, 241, 241, 0.5);
   cursor: pointer;
   &:hover {
@@ -134,6 +135,7 @@ type FollowingInfo = {
   latestDataDate?: string
   scope?: 'legislative' | 'local'
   district?: string
+  href: string
 }
 type FollowingComboCardProps = {
   type: (typeof TYPE)[keyof typeof TYPE]
@@ -159,7 +161,7 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
         <>
           <SectionList>
             {followingInfos.map((info, index) => (
-              <Section key={info.id ?? index}>
+              <Section key={info.id ?? index} href={info.href}>
                 <SectionTitle text={info.title} />
                 <SectionDescription>
                   <P1

@@ -18,6 +18,7 @@ export const fetchBillBySlug = async ({
   const query = `
     query Bill($where: CouncilBillWhereUniqueInput!) {
       councilBill(where: $where) {
+        id
         slug
         date
         title

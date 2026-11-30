@@ -14,10 +14,15 @@ type TargetBase = {
   title: string
 }
 
-/** A member of a congress/council, identified by the id of its CMS record. */
+/** A record followed by id: a member, or a single piece of council work. */
 type MemberTarget = TargetBase & {
   kind: 'member'
-  type: 'councilMember' | 'legislativeYuanMember'
+  type:
+    | 'councilMember'
+    | 'legislativeYuanMember'
+    | 'councilSpeech'
+    | 'speech'
+    | 'councilBill'
   targetId: string
 }
 

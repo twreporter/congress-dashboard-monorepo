@@ -17,6 +17,7 @@ import {
   ArticleContainer,
   LeadingContainer,
   IvodBlock,
+  FollowAndSource,
   IvodSwitchBlock,
   IvodSwitchButtonContainer,
   P1Gray600,
@@ -46,6 +47,7 @@ import SpeechContent from '@/components/general-article/content'
 import SpeechMobileToolbar from '@/components/general-article/mobile-toolbar'
 import IconButton from '@/components/button/icon-button'
 import CustomPillButton from '@/components/button/pill-button'
+import FollowPillButton from '@/components/general-article/follow-pill-button'
 import DonationBox from '@/components/about/donation-box'
 import NewDonationBox from '@/components/about/new-donation-box'
 // context
@@ -171,6 +173,15 @@ const SpeechPage: React.FC<SpeechPageProps> = ({ speech, speechGroup }) => {
     () => ({ legislator, attendee, relatedTopics }),
     [legislator, attendee, relatedTopics]
   )
+  const followTarget = useMemo(
+    () => ({
+      kind: 'member' as const,
+      type: 'speech' as const,
+      targetId: speech.id,
+      title,
+    }),
+    [speech.id, title]
+  )
 
   return (
     <ArticleContainer>
@@ -220,11 +231,14 @@ const SpeechPage: React.FC<SpeechPageProps> = ({ speech, speechGroup }) => {
         <SpeechTitle title={title} />
         <DesktopAndAboveWithFlex>
           <IvodBlock>
-            <CustomPillButton
-              onClick={openIvodLink}
-              leftIconComponent={<Video releaseBranch={releaseBranch} />}
-              text={'iVOD'}
-            />
+            <FollowAndSource>
+              <FollowPillButton target={followTarget} />
+              <CustomPillButton
+                onClick={openIvodLink}
+                leftIconComponent={<Video releaseBranch={releaseBranch} />}
+                text={'iVOD'}
+              />
+            </FollowAndSource>
             <IvodSwitchBlock>
               <P1Gray600 weight={P1.Weight.BOLD} text="質詢片段切換" />
               <IvodSwitchButtonContainer>
@@ -291,6 +305,7 @@ const SpeechPage: React.FC<SpeechPageProps> = ({ speech, speechGroup }) => {
           isFirstSpeech={isFirstSpeech}
           onSwitchClick={handleSwitchSpeech}
           scrollStage={scrollStage}
+          followTarget={followTarget}
         />
       </TabletAndBelow>
     </ArticleContainer>

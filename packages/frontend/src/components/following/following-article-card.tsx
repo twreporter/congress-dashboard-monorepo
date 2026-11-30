@@ -1,5 +1,6 @@
 'use client'
 import React, { type FC } from 'react'
+import Link from 'next/link'
 import styled from 'styled-components'
 // @twreporter
 import { P1, P2 } from '@twreporter/react-components/lib/text/paragraph'
@@ -10,13 +11,15 @@ import {
 } from '@twreporter/core/lib/constants/color'
 import mq from '@twreporter/core/lib/utils/media-query'
 
-const Conatiner = styled.div`
+const Conatiner = styled(Link)`
   display: flex;
   width: 100%;
   height: 100%;
   padding: 24px;
   flex-direction: column;
   gap: 16px;
+  text-decoration: none;
+  color: inherit;
   border-radius: 8px;
   border: 1px solid ${colorOpacity['black_0.1']};
   background-color: ${colorGrayscale.white};
@@ -71,6 +74,7 @@ type FollowingArticleCardProps = {
   summary: string
   attendee: string[]
   date: string
+  href: string
 }
 export const FollowingArticleCard: FC<FollowingArticleCardProps> & {
   Type: typeof FollowingArticleCardType
@@ -81,6 +85,7 @@ export const FollowingArticleCard: FC<FollowingArticleCardProps> & {
   summary,
   attendee,
   date,
+  href,
 }) => {
   const label =
     type === FollowingArticleCardType.SPEECH
@@ -96,7 +101,7 @@ export const FollowingArticleCard: FC<FollowingArticleCardProps> & {
     type === FollowingArticleCardType.SPEECH ? '發言於' : '議決於'
   } ${date}`
   return (
-    <Conatiner>
+    <Conatiner href={href}>
       <ContentContainer>
         <Label text={label} />
         <Title text={title} />

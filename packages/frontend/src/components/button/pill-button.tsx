@@ -49,6 +49,7 @@ export type CustomPillButtonProps = {
   disabled?: boolean
   isLoading?: boolean
   onClick?: () => void
+  className?: string
 }
 const CustomPillButton: React.FC<CustomPillButtonProps> = ({
   text = '',
@@ -57,9 +58,11 @@ const CustomPillButton: React.FC<CustomPillButtonProps> = ({
   disabled = false,
   isLoading = false,
   onClick = () => {},
+  className,
 }) => {
   return (
     <GrayPillButton
+      className={className}
       onClick={onClick}
       $disabled={disabled}
       $isLoading={isLoading}
