@@ -108,7 +108,7 @@ type FollowingPeopleCardProps = {
   party: string
   name: string
   description: string
-  latestDate: string
+  latestDate?: string
   destrict?: string
 }
 export const FollowingPeopleCard: FC<FollowingPeopleCardProps> & {
@@ -143,7 +143,9 @@ export const FollowingPeopleCard: FC<FollowingPeopleCardProps> & {
           <Name text={name} />
         </TitleAndName>
         <Description text={description} />
-        <LatestSpeechDate text={`最近 1 筆發言於 ${latestDate}`} />
+        {latestDate ? (
+          <LatestSpeechDate text={`最近 1 筆發言於 ${latestDate}`} />
+        ) : null}
       </ContentContainer>
     </Container>
   )

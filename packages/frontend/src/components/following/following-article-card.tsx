@@ -87,8 +87,12 @@ export const FollowingArticleCard: FC<FollowingArticleCardProps> & {
       ? `發言全文｜${place}`
       : `議案｜${place}`
   const attendeeList =
-    attendee.length > 1 ? `${attendee[0]}等 ${attendee.length} 人` : attendee[0]
-  const attendeeListText = `${attendeeList}．${
+    attendee.length > 1
+      ? `${attendee[0]}等 ${attendee.length} 人．`
+      : attendee[0]
+      ? `${attendee[0]}．`
+      : ''
+  const attendeeListText = `${attendeeList}${
     type === FollowingArticleCardType.SPEECH ? '發言於' : '議決於'
   } ${date}`
   return (

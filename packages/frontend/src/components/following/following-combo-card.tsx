@@ -126,11 +126,12 @@ const TYPE = {
   TOPIC: 'topic',
 } as const
 type FollowingInfo = {
+  id?: string
   title: string
   description: string
   billCount?: number
   speechCount?: number
-  latestDataDate: string
+  latestDataDate?: string
   scope?: 'legislative' | 'local'
   district?: string
 }
@@ -158,7 +159,7 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
         <>
           <SectionList>
             {followingInfos.map((info, index) => (
-              <Section key={index}>
+              <Section key={info.id ?? index}>
                 <SectionTitle text={info.title} />
                 <SectionDescription>
                   <P1
@@ -166,11 +167,25 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
                       info.description
                     }`}
                   />
-                  <P1
-                    text={`共 ${info.speechCount ?? 0} 筆發言、${
-                      info.billCount ?? 0
-                    } 筆議案｜最新資料：${info.latestDataDate}`}
-                  />
+                  {info.speechCount !== undefined ||
+                  info.billCount !== undefined ||
+                  info.latestDataDate ? (
+                    <P1
+                      text={[
+                        info.speechCount !== undefined ||
+                        info.billCount !== undefined
+                          ? `共 ${info.speechCount ?? 0} 筆發言、${
+                              info.billCount ?? 0
+                            } 筆議案`
+                          : '',
+                        info.latestDataDate
+                          ? `最新資料：${info.latestDataDate}`
+                          : '',
+                      ]
+                        .filter(Boolean)
+                        .join('｜')}
+                    />
+                  ) : null}
                 </SectionDescription>
               </Section>
             ))}

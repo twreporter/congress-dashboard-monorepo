@@ -1,5 +1,5 @@
 'use client'
-import React, { type FC, useState } from 'react'
+import React, { type FC } from 'react'
 import styled from 'styled-components'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
@@ -8,14 +8,9 @@ import { FollowingArticleCard } from '@/components/following/following-article-c
 import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
 import { EmptyState } from '@/components/following/empty-state'
-// constants
-import {
-  DEFAULT_FOLLOWING_SCOPE,
-  matchesScope,
-  type FollowingScope,
-} from '@/components/following/constants'
-// mock data
-import { MOCK_SPEECH_LIST } from '@/components/following/mock-data'
+import { SectionLoading } from '@/components/following/section/loading'
+// hooks
+import { useFollowingPage } from '@/components/following/hook/use-following'
 
 const Container = styled.div`
   display: flex;
@@ -47,10 +42,17 @@ const CardWrapper = styled.div`
 `
 
 export const FollowingSpeechSection: FC = () => {
-  const [scope, setScope] = useState<FollowingScope>(DEFAULT_FOLLOWING_SCOPE)
-  const speechList = MOCK_SPEECH_LIST.filter((speech) =>
-    matchesScope(scope, speech.scope)
-  ).slice(0, 10)
+  const {
+    items: speechList,
+    isLoading,
+    scope,
+    onScopeChange,
+    currentPage,
+    totalPages,
+    handleClickPrev,
+    handleClickNext,
+  } = useFollowingPage('speech')
+  if (isLoading) return <SectionLoading />
   return (
     <Container>
       {speechList.length === 0 ? (
@@ -59,21 +61,17 @@ export const FollowingSpeechSection: FC = () => {
         <>
           <CardSection>
             <CardWrapper>
-              {speechList.map((speech, index) => (
-                <FollowingArticleCard
-                  key={index}
-                  {...speech}
-                  type={FollowingArticleCard.Type.SPEECH}
-                />
+              {speechList.map((speech) => (
+                <FollowingArticleCard key={speech.id} {...speech} />
               ))}
             </CardWrapper>
-            <SectionFilter activeKey={scope} onChange={setScope} />
+            <SectionFilter activeKey={scope} onChange={onScopeChange} />
           </CardSection>
           <SectionPagination
-            currentPage={1}
-            totalPages={10}
-            handleClickPrev={() => {}}
-            handleClickNext={() => {}}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            handleClickPrev={handleClickPrev}
+            handleClickNext={handleClickNext}
           />
         </>
       )}

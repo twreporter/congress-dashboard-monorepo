@@ -67,9 +67,9 @@ type FollowingTopicCardProps = {
   type: TYPE
   title: string
   description: string
-  billCount: number
+  billCount?: number
   speechCount?: number
-  latestDataDate: string
+  latestDataDate?: string
   district?: string
 }
 export const FollowingTopicCard: FC<FollowingTopicCardProps> & {
@@ -88,6 +88,7 @@ export const FollowingTopicCard: FC<FollowingTopicCardProps> & {
   const cardTopicTypeText =
     topicType === TOPIC_TYPE.COMBO ? '人物 ✕ 議題' : '議題'
   const cardTypeText = type === TYPE.LEGISLATIVE ? '立法院' : `${district}議會`
+  const hasCount = speechCount !== undefined || billCount !== undefined
   return (
     <Container>
       <Content>
@@ -100,12 +101,16 @@ export const FollowingTopicCard: FC<FollowingTopicCardProps> & {
         <CardTitle text={title} />
         <CardDescription>
           <P1 text={description} />
-          <P1
-            text={`共 ${speechCount ?? 0} 筆發言、${billCount ?? 0} 筆議案`}
-          />
+          {hasCount ? (
+            <P1
+              text={`共 ${speechCount ?? 0} 筆發言、${billCount ?? 0} 筆議案`}
+            />
+          ) : null}
         </CardDescription>
       </Content>
-      <LatestDataDate text={`最新資料：${latestDataDate}`} />
+      {latestDataDate ? (
+        <LatestDataDate text={`最新資料：${latestDataDate}`} />
+      ) : null}
     </Container>
   )
 }

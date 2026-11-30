@@ -1,5 +1,5 @@
 'use client'
-import React, { type FC, useState } from 'react'
+import React, { type FC } from 'react'
 import styled from 'styled-components'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
@@ -8,14 +8,9 @@ import { FollowingTopicCard } from '@/components/following/following-topic-card'
 import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
 import { EmptyState } from '@/components/following/empty-state'
-// constants
-import {
-  DEFAULT_FOLLOWING_SCOPE,
-  matchesScope,
-  type FollowingScope,
-} from '@/components/following/constants'
-// mock data
-import { MOCK_COMBO_LIST } from '@/components/following/mock-data'
+import { SectionLoading } from '@/components/following/section/loading'
+// hooks
+import { useFollowingPage } from '@/components/following/hook/use-following'
 
 const Container = styled.div`
   display: flex;
@@ -47,10 +42,17 @@ const CardWrapper = styled.div`
 `
 
 export const FollowingComboSection: FC = () => {
-  const [scope, setScope] = useState<FollowingScope>(DEFAULT_FOLLOWING_SCOPE)
-  const comboList = MOCK_COMBO_LIST.filter((combo) =>
-    matchesScope(scope, combo.scope)
-  ).slice(0, 10)
+  const {
+    items: comboList,
+    isLoading,
+    scope,
+    onScopeChange,
+    currentPage,
+    totalPages,
+    handleClickPrev,
+    handleClickNext,
+  } = useFollowingPage('combo')
+  if (isLoading) return <SectionLoading />
   return (
     <Container>
       <CardSection>
@@ -59,9 +61,9 @@ export const FollowingComboSection: FC = () => {
         ) : (
           <>
             <CardWrapper>
-              {comboList.map((combo, index) => (
+              {comboList.map((combo) => (
                 <FollowingTopicCard
-                  key={index}
+                  key={combo.id}
                   {...combo}
                   topicType={FollowingTopicCard.TopicType.COMBO}
                   type={
@@ -72,12 +74,12 @@ export const FollowingComboSection: FC = () => {
                 />
               ))}
             </CardWrapper>
-            <SectionFilter activeKey={scope} onChange={setScope} />
+            <SectionFilter activeKey={scope} onChange={onScopeChange} />
             <SectionPagination
-              currentPage={1}
-              totalPages={10}
-              handleClickPrev={() => {}}
-              handleClickNext={() => {}}
+              currentPage={currentPage}
+              totalPages={totalPages}
+              handleClickPrev={handleClickPrev}
+              handleClickNext={handleClickNext}
             />
           </>
         )}

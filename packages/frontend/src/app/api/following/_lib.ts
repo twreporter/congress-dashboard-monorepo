@@ -13,7 +13,8 @@ const followingTypes = {
     delete: 'deleteMemberFollowingCouncilMember',
     input: 'MemberFollowingCouncilMemberCreateInput',
     target: 'councilMember',
-    fields: 'id labelForCMS',
+    fields: `id labelForCMS type city administrativeDistrict councilMeeting { term }
+      councilor { name slug imageLink image { imageFile { url } } } party { imageLink image { imageFile { url } } }`,
   },
   legislativeYuanMember: {
     list: 'memberFollowingLegislativeYuanMembers',
@@ -22,7 +23,8 @@ const followingTypes = {
     update: 'updateMemberFollowingLegislativeYuanMember',
     input: 'MemberFollowingLegislativeYuanMemberCreateInput',
     target: 'legislativeYuanMember',
-    fields: 'id labelForCMS',
+    fields: `id labelForCMS type constituency legislativeMeeting { term }
+      legislator { name slug imageLink image { imageFile { url } } } party { imageLink image { imageFile { url } } }`,
     sessions: true,
   },
   speech: {
@@ -31,7 +33,8 @@ const followingTypes = {
     delete: 'deleteMemberFollowingSpeech',
     input: 'MemberFollowingSpeechCreateInput',
     target: 'speech',
-    fields: 'id title slug',
+    fields: `id title slug date summaryFallback legislativeMeeting { term }
+      legislativeYuanMember { legislator { name } }`,
   },
   councilSpeech: {
     list: 'memberFollowingCouncilSpeeches',
@@ -39,7 +42,8 @@ const followingTypes = {
     delete: 'deleteMemberFollowingCouncilSpeech',
     input: 'MemberFollowingCouncilSpeechCreateInput',
     target: 'councilSpeech',
-    fields: 'id title slug',
+    fields: `id title slug date summaryFallback councilMeeting { city term }
+      councilMember { councilor { name } }`,
   },
   councilBill: {
     list: 'memberFollowingCouncilBills',
@@ -47,7 +51,8 @@ const followingTypes = {
     delete: 'deleteMemberFollowingCouncilBill',
     input: 'MemberFollowingCouncilBillCreateInput',
     target: 'councilBill',
-    fields: 'id title slug',
+    fields: `id title slug date summaryFallback councilMeeting { city term }
+      councilMember { councilor { name } }`,
   },
 } as const
 

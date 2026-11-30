@@ -7,8 +7,9 @@ import mq from '@twreporter/core/lib/utils/media-query'
 import { FollowingArticleCard } from '@/components/following/following-article-card'
 import { SectionPagination } from '@/components/following/section-pagination'
 import { EmptyState } from '@/components/following/empty-state'
-// mock data
-import { MOCK_BILL_LIST } from '@/components/following/mock-data'
+import { SectionLoading } from '@/components/following/section/loading'
+// hooks
+import { useFollowingPage } from '@/components/following/hook/use-following'
 
 const Container = styled.div`
   display: flex;
@@ -40,7 +41,15 @@ const CardWrapper = styled.div`
 `
 
 export const FollowingBillSection: FC = () => {
-  const billList = MOCK_BILL_LIST.slice(0, 10)
+  const {
+    items: billList,
+    isLoading,
+    currentPage,
+    totalPages,
+    handleClickPrev,
+    handleClickNext,
+  } = useFollowingPage('bill')
+  if (isLoading) return <SectionLoading />
   return (
     <Container>
       {billList.length === 0 ? (
@@ -49,20 +58,16 @@ export const FollowingBillSection: FC = () => {
         <>
           <CardSection>
             <CardWrapper>
-              {billList.map((bill, index) => (
-                <FollowingArticleCard
-                  key={index}
-                  {...bill}
-                  type={FollowingArticleCard.Type.BILL}
-                />
+              {billList.map((bill) => (
+                <FollowingArticleCard key={bill.id} {...bill} />
               ))}
             </CardWrapper>
           </CardSection>
           <SectionPagination
-            currentPage={1}
-            totalPages={10}
-            handleClickPrev={() => {}}
-            handleClickNext={() => {}}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            handleClickPrev={handleClickPrev}
+            handleClickNext={handleClickNext}
           />
         </>
       )}

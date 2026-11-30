@@ -1,5 +1,5 @@
 'use client'
-import React, { type FC, useState } from 'react'
+import React, { type FC } from 'react'
 import styled from 'styled-components'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
@@ -12,14 +12,9 @@ import { FollowingPeopleCard } from '@/components/following/following-people-car
 import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
 import { EmptyState } from '@/components/following/empty-state'
-// constants
-import {
-  DEFAULT_FOLLOWING_SCOPE,
-  matchesScope,
-  type FollowingScope,
-} from '@/components/following/constants'
-// mock data
-import { MOCK_PEOPLE_LIST } from '@/components/following/mock-data'
+import { SectionLoading } from '@/components/following/section/loading'
+// hooks
+import { useFollowingPage } from '@/components/following/hook/use-following'
 
 const Container = styled.div`
   display: flex;
@@ -51,10 +46,17 @@ const CardWrapper = styled.div`
 `
 
 export const FollowingPeopleSection: FC = () => {
-  const [scope, setScope] = useState<FollowingScope>(DEFAULT_FOLLOWING_SCOPE)
-  const peopleList = MOCK_PEOPLE_LIST.filter((person) =>
-    matchesScope(scope, person.type === 'councilor' ? 'local' : 'legislative')
-  ).slice(0, 10)
+  const {
+    items: peopleList,
+    isLoading,
+    scope,
+    onScopeChange,
+    currentPage,
+    totalPages,
+    handleClickPrev,
+    handleClickNext,
+  } = useFollowingPage('people')
+  if (isLoading) return <SectionLoading />
   return (
     <Container>
       {peopleList.length === 0 ? (
@@ -69,7 +71,7 @@ export const FollowingPeopleSection: FC = () => {
                     ? FollowingPeopleCard.Type.COUNCILOR
                     : FollowingPeopleCard.Type.LEGISLATOR
                 return (
-                  <React.Fragment key={person.name}>
+                  <React.Fragment key={person.id}>
                     <TabletAndBelow>
                       <FollowingPeopleCard
                         {...person}
@@ -88,13 +90,13 @@ export const FollowingPeopleSection: FC = () => {
                 )
               })}
             </CardWrapper>
-            <SectionFilter activeKey={scope} onChange={setScope} />
+            <SectionFilter activeKey={scope} onChange={onScopeChange} />
           </CardSection>
           <SectionPagination
-            currentPage={1}
-            totalPages={10}
-            handleClickPrev={() => {}}
-            handleClickNext={() => {}}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            handleClickPrev={handleClickPrev}
+            handleClickNext={handleClickNext}
           />
         </>
       )}
