@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.13](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.12...@twreporter/congress-dashboard-frontend@1.15.0-beta.13) (2026-12-01)
+
+### Bug Fixes
+
+- **frontend:** new home page selected text color ([12ad5d6](https://github.com/twreporter/congress-dashboard-monorepo/commit/12ad5d66c2d2b8b6dffa040c8f616228b098668e))
+
 # [1.15.0-beta.12](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.11...@twreporter/congress-dashboard-frontend@1.15.0-beta.12) (2026-12-01)
 
 ### Bug Fixes
