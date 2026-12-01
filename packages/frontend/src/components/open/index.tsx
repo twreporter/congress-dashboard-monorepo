@@ -18,7 +18,10 @@ import { InternalRoutes } from '@/constants/routes'
 import { EDITOR_SELECT_TYPE } from '@/constants/editor-pick'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
-import { colorGrayscale } from '@twreporter/core/lib/constants/color'
+import {
+  colorGrayscale,
+  colorBrand,
+} from '@twreporter/core/lib/constants/color'
 import { H4 } from '@twreporter/react-components/lib/text/headline'
 import {
   MobileOnly,
@@ -91,6 +94,9 @@ const StyledSelected = styled(Selected)<{ $textColor: string }>`
 
   div {
     color: ${(props) => props.$textColor};
+    :hover {
+      color: ${colorBrand.heavy};
+    }
   }
 
   ${mq.mobileOnly`
