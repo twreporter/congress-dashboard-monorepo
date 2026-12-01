@@ -152,9 +152,22 @@ export const FollowButton: React.FC<FollowButtonProps> = ({
   context,
 }) => {
   const { hideText } = useContext(context)
-  const { isFollowing, isPending, toggle } = useFollow(target)
+  const { isFollowing, isDisabled, toggle } = useFollow(target)
   return (
-    <ButtonContainer onClick={isPending ? undefined : toggle}>
+    <ButtonContainer
+      role="button"
+      tabIndex={isDisabled ? -1 : 0}
+      aria-label={isFollowing ? '取消追蹤' : '加入追蹤'}
+      aria-pressed={isFollowing}
+      aria-disabled={isDisabled}
+      onClick={isDisabled ? undefined : toggle}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          if (!isDisabled) toggle()
+        }
+      }}
+    >
       <IconWithTextButton
         text={isFollowing ? '已追蹤' : '立即追蹤'}
         iconComponent={

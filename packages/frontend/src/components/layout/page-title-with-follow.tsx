@@ -41,7 +41,7 @@ const PageTitle = styled(H1)`
 `
 
 const FollowButton: React.FC<{ target: FollowTarget }> = ({ target }) => {
-  const { isFollowing, isPending, toggle } = useFollow(target)
+  const { isFollowing, isDisabled, toggle } = useFollow(target)
   const icon = (
     <Bookmark
       type={isFollowing ? Bookmark.Type.SAVED : Bookmark.Type.ADD}
@@ -51,7 +51,7 @@ const FollowButton: React.FC<{ target: FollowTarget }> = ({ target }) => {
   return (
     <BookmarkButton
       iconComponent={icon}
-      disabled={isPending}
+      disabled={isDisabled}
       onClick={toggle}
       aria-label={isFollowing ? '取消追蹤' : '加入追蹤'}
       aria-pressed={isFollowing}

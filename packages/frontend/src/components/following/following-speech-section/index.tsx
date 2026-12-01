@@ -9,6 +9,8 @@ import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
 import { EmptyState } from '@/components/following/empty-state'
 import { SectionLoading } from '@/components/following/section/loading'
+// constants
+import { FOLLOWING_SCOPE } from '@/components/following/constants'
 // hooks
 import { useFollowingPage } from '@/components/following/hook/use-following'
 
@@ -56,7 +58,12 @@ export const FollowingSpeechSection: FC = () => {
   return (
     <Container>
       {speechList.length === 0 ? (
-        <EmptyState emptyType="發言全文" />
+        <>
+          {scope !== FOLLOWING_SCOPE.ALL ? (
+            <SectionFilter activeKey={scope} onChange={onScopeChange} />
+          ) : null}
+          <EmptyState emptyType="發言全文" />
+        </>
       ) : (
         <>
           <CardSection>

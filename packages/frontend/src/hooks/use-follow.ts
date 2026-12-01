@@ -73,16 +73,23 @@ const fetchIsFollowing = async (url: string) => {
 /** Follow state of a page and the action that toggles it. */
 export const useFollow = (target: FollowTarget) => {
   const router = useRouter()
-  const { status } = useAuth()
+  const { status, userId } = useAuth()
   const { mutate: mutateGlobal } = useSWRConfig()
   const [isPending, setIsPending] = useState(false)
   const { statusUrl, addUrl, addBody, removeUrl } = resolveEndpoints(target)
 
-  // Nothing is followed until the member is signed in.
-  const { data: isFollowing = false, mutate } = useSWR(
-    status === 'authenticated' ? ['follow-status', statusUrl] : null,
-    ([, url]: [string, string]) => fetchIsFollowing(url)
+  // Nothing is followed until the member is signed in. The key carries the
+  // member so a status never outlives the account it was read for.
+  const { data: followStatus, mutate } = useSWR(
+    status === 'authenticated' ? ['follow-status', userId, statusUrl] : null,
+    ([, , url]: [string, string | undefined, string]) => fetchIsFollowing(url)
   )
+  const isFollowing = followStatus ?? false
+  // Choosing POST or DELETE needs the real state: a follow that has not been
+  // read yet (or whose lookup failed) would otherwise be re-posted, which
+  // resets its saved session scope.
+  const isReady = status !== 'authenticated' || followStatus !== undefined
+  const isDisabled = isPending || !isReady
 
   const goToLogin = () => router.push(getLoginUrl())
 
@@ -92,6 +99,7 @@ export const useFollow = (target: FollowTarget) => {
       goToLogin()
       return
     }
+    if (!isReady) return
 
     setIsPending(true)
     try {
@@ -121,5 +129,5 @@ export const useFollow = (target: FollowTarget) => {
     }
   }
 
-  return { isFollowing, isPending, toggle }
+  return { isFollowing, isPending, isDisabled, toggle }
 }

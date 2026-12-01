@@ -420,6 +420,9 @@ const statOf = (name: SourceName, row: Row): Stat => {
           legislativeYuanMember: {
             id: { equals: (row as LegislatorRow).legislativeYuanMember.id },
           },
+          // The link restores only the saved sessions, so the latest date must
+          // describe the same data.
+          ...legislativeScope(row as LegislatorRow),
         },
       }
     case 'councilMember':

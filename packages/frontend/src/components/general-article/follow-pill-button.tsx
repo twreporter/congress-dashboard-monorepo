@@ -21,11 +21,22 @@ type FollowPillButtonProps = {
 
 /** Icon-only pill button that follows / unfollows the given target. */
 const FollowPillButton: React.FC<FollowPillButtonProps> = ({ target }) => {
-  const { isFollowing, isPending, toggle } = useFollow(target)
+  const { isFollowing, isDisabled, toggle } = useFollow(target)
   return (
     <PillButton
+      role="button"
+      tabIndex={isDisabled ? -1 : 0}
+      aria-label={isFollowing ? '取消追蹤' : '加入追蹤'}
+      aria-pressed={isFollowing}
+      aria-disabled={isDisabled}
       onClick={toggle}
-      disabled={isPending}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          toggle()
+        }
+      }}
+      disabled={isDisabled}
       leftIconComponent={
         <Bookmark
           type={isFollowing ? Bookmark.Type.SAVED : Bookmark.Type.ADD}

@@ -13,6 +13,8 @@ import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
 import { EmptyState } from '@/components/following/empty-state'
 import { SectionLoading } from '@/components/following/section/loading'
+// constants
+import { FOLLOWING_SCOPE } from '@/components/following/constants'
 // hooks
 import { useFollowingPage } from '@/components/following/hook/use-following'
 
@@ -60,7 +62,12 @@ export const FollowingPeopleSection: FC = () => {
   return (
     <Container>
       {peopleList.length === 0 ? (
-        <EmptyState emptyType="立委或議員" />
+        <>
+          {scope !== FOLLOWING_SCOPE.ALL ? (
+            <SectionFilter activeKey={scope} onChange={onScopeChange} />
+          ) : null}
+          <EmptyState emptyType="立委或議員" />
+        </>
       ) : (
         <>
           <CardSection>
