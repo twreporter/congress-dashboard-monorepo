@@ -126,8 +126,9 @@ const BadgeContainer = styled.div`
 
 type OpenProps = {
   selecteds?: EditorSelect[]
+  className?: string
 }
-const Open: React.FC<OpenProps> = ({ selecteds }) => {
+const Open: React.FC<OpenProps> = ({ selecteds, className }) => {
   const pathname = usePathname()
   const { title, description, badge, backgroundImage, textColor } =
     getOpenConfig(pathname)
@@ -147,7 +148,7 @@ const Open: React.FC<OpenProps> = ({ selecteds }) => {
     }
   })
   return (
-    <Box $backgroundImage={backgroundImage}>
+    <Box $backgroundImage={backgroundImage} className={className}>
       {badge ? (
         <BadgeContainer>
           <Badge

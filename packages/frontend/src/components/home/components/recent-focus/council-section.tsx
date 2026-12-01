@@ -2,6 +2,7 @@
 import React, { type FC } from 'react'
 import styled from 'styled-components'
 // @twreporter
+import mq from '@twreporter/core/lib/utils/media-query'
 import {
   colorGrayscale,
   colorOpacity,
@@ -23,6 +24,9 @@ const Container = styled.div`
   border: 1px solid ${colorOpacity['black_0.1']};
   background: ${colorGrayscale.white};
   box-shadow: 0 6px 18px 0 rgba(0, 0, 0, 0.06);
+  ${mq.desktopAndAbove`
+    padding: 24px 0 8px 0;
+  `}
 `
 
 const TitleSection = styled.div`
@@ -55,6 +59,9 @@ const List = styled.div`
   &:hover {
     background: rgba(241, 241, 241, 0.5);
   }
+  ${mq.desktopAndAbove`
+    padding-inline: 24px;
+  `}
 `
 
 const ListTitleAndDescription = styled.div`
