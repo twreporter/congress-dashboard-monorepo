@@ -79,6 +79,7 @@ const Councilor: React.FC<CouncilorProps> = ({
                 topics={topics}
                 districtSlug={districtSlug}
                 councilMeetingId={councilor.councilMeeting.id}
+                councilMeetingTerm={councilor.councilMeeting.term}
               />
             </ListContainer>
           </DesktopAsideRight>
@@ -99,6 +100,7 @@ const Councilor: React.FC<CouncilorProps> = ({
                 topics={topics}
                 districtSlug={districtSlug}
                 councilMeetingId={councilor.councilMeeting.id}
+                councilMeetingTerm={councilor.councilMeeting.term}
               />
             </ListContainer>
             <FeedbackBlock eventName="councilor" />

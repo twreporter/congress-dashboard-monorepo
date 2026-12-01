@@ -10,6 +10,8 @@ import {
   Container,
   EmptyStateColumn,
   EmptyStateText,
+  SummaryCount,
+  SummaryHeader,
   SummarySection,
   Title,
 } from '@/components/layout/speech-summary-list/layout'
@@ -39,7 +41,8 @@ import {
   type WorkFilter,
 } from '@/utils/council-work'
 import { FilterBox, FilterMask } from '@/components/legislator/legislator-list'
-import { colorGrayscale } from '@twreporter/core/lib/constants/color'
+import FollowPillButton from '@/components/general-article/follow-pill-button'
+// @twreporter
 import { P1 } from '@twreporter/react-components/lib/text/paragraph'
 import { ZIndex } from '@/styles/z-index'
 import useFloatingContentFilter from '@/components/councilor/hook/use-floating-content-filter'
@@ -51,11 +54,6 @@ const workFilterLabel: Record<WorkFilter, string> = {
   speech: '發言',
   bill: '議案',
 }
-
-const SummaryCount = styled(P1)`
-  color: ${colorGrayscale.gray700};
-  margin-bottom: -8px !important;
-`
 
 const FixedContentFilter = styled.div<{ $show: boolean; $left: number | null }>`
   display: flex;
@@ -99,6 +97,7 @@ const prepareWorkCardProps = (work: CouncilWorkMeta[]): SummaryCardProps[] =>
 type TopicListProps = {
   districtSlug: CouncilDistrict
   councilMeetingId: number
+  councilMeetingTerm: number
   topic: {
     slug: string
     title: string
@@ -109,6 +108,7 @@ type TopicListProps = {
 const TopicList: React.FC<TopicListProps> = ({
   districtSlug,
   councilMeetingId,
+  councilMeetingTerm,
   topic,
   councilors,
 }) => {
@@ -226,14 +226,33 @@ const TopicList: React.FC<TopicListProps> = ({
         {!workState.isLoading && !workState.error ? (
           <>
             <SummarySection>
-              <SummaryCount
-                weight={P1.Weight.BOLD}
-                text={`共 ${workState.speechCount} 筆發言${
-                  workState.billCount === 0
-                    ? ''
-                    : `、${workState.billCount} 筆議案`
-                }`}
-              />
+              <SummaryHeader>
+                <SummaryCount
+                  weight={P1.Weight.BOLD}
+                  text={`共 ${workState.speechCount} 筆發言${
+                    workState.billCount === 0
+                      ? ''
+                      : `、${workState.billCount} 筆議案`
+                  }`}
+                />
+                {selectedCouncilor ? (
+                  <FollowPillButton
+                    text="追蹤此組合"
+                    followingText="已追蹤組合"
+                    target={{
+                      kind: 'combo',
+                      title: `${selectedCouncilor.name} x ${topic.title}`,
+                      combo: 'councilTopicCouncilor',
+                      params: {
+                        councilTopicSlug: topic.slug,
+                        councilorSlug: selectedCouncilor.slug,
+                        city: districtSlug,
+                        meetingTerm: councilMeetingTerm,
+                      },
+                    }}
+                  />
+                ) : null}
+              </SummaryHeader>
               {workByMonth.length === 0 ? (
                 <EmptyStateColumn>
                   <EmptyStateText

@@ -45,6 +45,19 @@ export const SummarySection = styled.div`
   flex-direction: column;
 `
 
+export const SummaryHeader = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+`
+
+export const SummaryCount = styled(P1)`
+  color: ${colorGrayscale.gray700};
+  margin: 0 !important;
+`
+
 export const FollowMoreSection = styled.div`
   border-top: 1px solid ${colorGrayscale.gray300};
   padding-top: 40px;

@@ -68,6 +68,7 @@ const CouncilTopicPage: FC<TopicPageProps> = ({
             <TopicList
               districtSlug={councilMeeting.city}
               councilMeetingId={Number(councilMeeting.id)}
+              councilMeetingTerm={councilMeeting.term}
               councilors={councilors}
               topic={topic}
             />
@@ -105,6 +106,7 @@ const CouncilTopicPage: FC<TopicPageProps> = ({
             <TopicList
               districtSlug={councilMeeting.city}
               councilMeetingId={Number(councilMeeting.id)}
+              councilMeetingTerm={councilMeeting.term}
               councilors={councilors}
               topic={topic}
             />

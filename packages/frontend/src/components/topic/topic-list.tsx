@@ -9,12 +9,15 @@ import {
   colorOpacity,
 } from '@twreporter/core/lib/constants/color'
 import mq from '@twreporter/core/lib/utils/media-query'
+import { P1 } from '@twreporter/react-components/lib/text/paragraph'
 // Common components
 import {
   Container,
   Title,
   Body,
   SummarySection,
+  SummaryCount,
+  SummaryHeader,
   EmptyState,
   EmptyStateText,
 } from '@/components/layout/speech-summary-list/layout'
@@ -30,6 +33,7 @@ import { Issue, type IssueProps } from '@/components/sidebar/follow-more'
 import { Loader } from '@/components/loader'
 import FilterModal from '@/components/sidebar/filter-modal'
 import { FollowMoreErrorState } from '@/components/sidebar/error-state'
+import FollowPillButton from '@/components/general-article/follow-pill-button'
 // types
 import type { TabProps } from '@/components/sidebar/type'
 import type { SpeechDataForTopic } from '@/types/speech'
@@ -239,6 +243,28 @@ const TopicList: React.FC<TopicListProps> = ({
       />
       <Body>
         <SummarySection>
+          <SummaryHeader>
+            <SummaryCount
+              weight={P1.Weight.BOLD}
+              text={`共 ${summaryList.length} 筆發言`}
+            />
+            {selectedLegislator ? (
+              <FollowPillButton
+                text="追蹤此組合"
+                followingText="已追蹤組合"
+                target={{
+                  kind: 'combo',
+                  title: `${selectedLegislator.name} x ${topicTitle}`,
+                  combo: 'topicLegislator',
+                  params: {
+                    topicSlug,
+                    legislatorSlug: selectedLegislator.slug,
+                    meetingTerm: currentMeetingTerm,
+                  },
+                }}
+              />
+            ) : null}
+          </SummaryHeader>
           {summaryGroupByYear.map(
             (props: CardsOfTheYearProps, index: number) => (
               <CardsOfTheYear {...props} key={`summary-of-the-year-${index}`} />

@@ -26,10 +26,13 @@ type MemberTarget = TargetBase & {
   targetId: string
 }
 
-/** A topic (optionally within a council), identified by slug and term. */
+/**
+ * A topic, or a person x topic pair, optionally within a council, identified
+ * by slugs and term.
+ */
 type ComboTarget = TargetBase & {
   kind: 'combo'
-  combo: 'topic' | 'councilTopic'
+  combo: 'topic' | 'councilTopic' | 'topicLegislator' | 'councilTopicCouncilor'
   params: Record<string, string | number>
 }
 

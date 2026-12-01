@@ -9,6 +9,7 @@ import {
   colorOpacity,
 } from '@twreporter/core/lib/constants/color'
 import mq from '@twreporter/core/lib/utils/media-query'
+import { P1 } from '@twreporter/react-components/lib/text/paragraph'
 // Common components
 import {
   Container,
@@ -19,6 +20,8 @@ import {
   EmptyStateColumn,
   EmptyStateTitle,
   EmptyStateText,
+  SummaryCount,
+  SummaryHeader,
 } from '@/components/layout/speech-summary-list/layout'
 import TabNavigation from '@/components/layout/speech-summary-list/tab-navigation'
 import FollowMoreItems from '@/components/layout/speech-summary-list/follow-more-items'
@@ -31,6 +34,7 @@ import { Legislator } from '@/components/sidebar/follow-more'
 import { Loader } from '@/components/loader'
 import FilterModal from '@/components/sidebar/filter-modal'
 import { FollowMoreErrorState } from '@/components/sidebar/error-state'
+import FollowPillButton from '@/components/general-article/follow-pill-button'
 // type
 import type { TabProps } from '@/components/sidebar/type'
 import type { SpeechDataForSidebar } from '@/types/speech'
@@ -132,6 +136,10 @@ const LegislatorList: React.FC<LegislatorListProps> = ({
     [selectedTopic]
   )
 
+  const speechCount = selectedTopic
+    ? speechesByTopic[selectedTopic.slug]?.length ?? 0
+    : 0
+
   const summaryGroupByYear = useMemo(() => {
     if (!selectedTopic) return []
     return groupSummary(
@@ -230,6 +238,28 @@ const LegislatorList: React.FC<LegislatorListProps> = ({
       />
       <Body>
         <SummarySection>
+          <SummaryHeader>
+            <SummaryCount
+              weight={P1.Weight.BOLD}
+              text={`共 ${speechCount} 筆發言`}
+            />
+            {selectedTopic ? (
+              <FollowPillButton
+                text="追蹤此組合"
+                followingText="已追蹤組合"
+                target={{
+                  kind: 'combo',
+                  title: `${legislatorName} x ${selectedTopic.name}`,
+                  combo: 'topicLegislator',
+                  params: {
+                    topicSlug: selectedTopic.slug,
+                    legislatorSlug,
+                    meetingTerm: currentMeetingTerm,
+                  },
+                }}
+              />
+            ) : null}
+          </SummaryHeader>
           {summaryGroupByYear.map(
             (props: CardsOfTheYearProps, index: number) => (
               <CardsOfTheYear {...props} key={`summary-of-the-year-${index}`} />
