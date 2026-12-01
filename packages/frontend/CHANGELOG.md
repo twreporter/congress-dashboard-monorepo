@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.12](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.11...@twreporter/congress-dashboard-frontend@1.15.0-beta.12) (2026-12-01)
+
+### Bug Fixes
+
+- **frontend:** address comment ([5e259cf](https://github.com/twreporter/congress-dashboard-monorepo/commit/5e259cf2ab3937cc2345dfbd4845cceffb35585c))
+
 # [1.15.0-beta.11](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.10...@twreporter/congress-dashboard-frontend@1.15.0-beta.11) (2026-11-27)
 
 ### Bug Fixes
