@@ -25,6 +25,9 @@ const Container = styled.div`
   border: 1px solid ${colorOpacity['black_0.1']};
   background: ${colorGrayscale.white};
   gap: 20px;
+  ${mq.desktopAndAbove`
+    padding: 24px;
+  `}
 `
 
 const HeaderSection = styled.div`

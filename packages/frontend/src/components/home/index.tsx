@@ -3,6 +3,7 @@ import React, { type FC } from 'react'
 import styled from 'styled-components'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
+import { colorGrayscale } from '@twreporter/core/lib/constants/color'
 // components
 import Open from '@/components/open'
 import RecentFocus from '@/components/home/components/recent-focus'
@@ -14,6 +15,17 @@ import type { EditorSelect } from '@/types/editor-pick'
 const Container = styled.div`
   display: flex;
   flex-direction: column;
+  background-color: ${colorGrayscale.gray100};
+`
+
+const StyledOpen = styled(Open)`
+  padding: 56px 24px;
+  ${mq.tabletOnly`
+    padding: 72px 0;
+  `}
+  ${mq.desktopAndAbove`
+    padding: 88px 0;
+  `}
 `
 
 const Content = styled.div`
@@ -41,7 +53,7 @@ type HomeProps = {
 export const Home: FC<HomeProps> = ({ selecteds }) => {
   return (
     <Container>
-      <Open selecteds={selecteds} />
+      <StyledOpen selecteds={selecteds} />
       <Content>
         <RecentFocus />
         <Activities />
