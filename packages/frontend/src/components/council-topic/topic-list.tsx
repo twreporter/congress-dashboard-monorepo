@@ -16,6 +16,10 @@ import {
   Title,
 } from '@/components/layout/speech-summary-list/layout'
 import TabNavigation from '@/components/layout/speech-summary-list/tab-navigation'
+import {
+  indexOfSlug,
+  pickInitialTabs,
+} from '@/components/layout/speech-summary-list/initial-tabs'
 import FollowMoreItems from '@/components/layout/speech-summary-list/follow-more-items'
 import CardsOfTheYear, {
   type CardsOfTheYearProps,
@@ -103,6 +107,8 @@ type TopicListProps = {
     title: string
   }
   councilors: CouncilorWithWorkCounts[]
+  // Councilor to open on, e.g. from a saved councilor x topic follow.
+  initialCouncilorSlug?: string | null
 }
 
 const TopicList: React.FC<TopicListProps> = ({
@@ -111,18 +117,26 @@ const TopicList: React.FC<TopicListProps> = ({
   councilMeetingTerm,
   topic,
   councilors,
+  initialCouncilorSlug,
 }) => {
-  const [selectedTab, setSelectedTab] = useState(0)
   const [showFilter, setShowFilter] = useState(false)
   const [workFilter, setWorkFilter] = useState<WorkFilter>('all')
   const [tabList, setTabList] = useState(() =>
-    mapToTabItems(councilors).slice(0, maxTabs)
+    pickInitialTabs(mapToTabItems(councilors), maxTabs, initialCouncilorSlug)
+  )
+  const [selectedTab, setSelectedTab] = useState(() =>
+    indexOfSlug(tabList, initialCouncilorSlug)
   )
 
   useEffect(() => {
-    setTabList(mapToTabItems(councilors).slice(0, maxTabs))
-    setSelectedTab(0)
-  }, [councilors])
+    const tabs = pickInitialTabs(
+      mapToTabItems(councilors),
+      maxTabs,
+      initialCouncilorSlug
+    )
+    setTabList(tabs)
+    setSelectedTab(indexOfSlug(tabs, initialCouncilorSlug))
+  }, [councilors, initialCouncilorSlug])
 
   const selectedCouncilor = useMemo(() => {
     const slug = tabList[selectedTab]?.slug
@@ -243,6 +257,7 @@ const TopicList: React.FC<TopicListProps> = ({
                       kind: 'combo',
                       title: `${selectedCouncilor.name} x ${topic.title}`,
                       combo: 'councilTopicCouncilor',
+                      source: 'topic',
                       params: {
                         councilTopicSlug: topic.slug,
                         councilorSlug: selectedCouncilor.slug,

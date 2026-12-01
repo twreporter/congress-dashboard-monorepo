@@ -22,6 +22,10 @@ import {
   EmptyStateText,
 } from '@/components/layout/speech-summary-list/layout'
 import TabNavigation from '@/components/layout/speech-summary-list/tab-navigation'
+import {
+  indexOfSlug,
+  pickInitialTabs,
+} from '@/components/layout/speech-summary-list/initial-tabs'
 import FollowMoreItems from '@/components/layout/speech-summary-list/follow-more-items'
 //  components
 import { groupSummary } from '@/components/sidebar'
@@ -102,6 +106,10 @@ type TopicListProps = {
   speechesByLegislator: Record<string, SpeechDataForTopic[]>
   currentMeetingTerm: number
   currentMeetingSession: number[]
+  // Legislator to open on, e.g. from a saved legislator x topic follow.
+  initialLegislatorSlug?: string | null
+  // Sessions to save a follow with; undefined for all sessions.
+  followSessionTerms?: number[]
 }
 
 const TopicList: React.FC<TopicListProps> = ({
@@ -112,17 +120,30 @@ const TopicList: React.FC<TopicListProps> = ({
   speechesByLegislator,
   currentMeetingTerm,
   currentMeetingSession,
+  initialLegislatorSlug,
+  followSessionTerms,
 }) => {
-  const [selectedTab, setSelectedTab] = useState(0)
   const [showFilter, setShowFilter] = useState(false)
   const [tabList, setTabList] = useState(() =>
-    mapToTabItems(legislatorsData).slice(0, maxTabs)
+    pickInitialTabs(
+      mapToTabItems(legislatorsData),
+      maxTabs,
+      initialLegislatorSlug
+    )
+  )
+  const [selectedTab, setSelectedTab] = useState(() =>
+    indexOfSlug(tabList, initialLegislatorSlug)
   )
 
   useEffect(() => {
-    setTabList(mapToTabItems(legislatorsData).slice(0, maxTabs))
-    setSelectedTab(0)
-  }, [legislatorsData])
+    const tabs = pickInitialTabs(
+      mapToTabItems(legislatorsData),
+      maxTabs,
+      initialLegislatorSlug
+    )
+    setTabList(tabs)
+    setSelectedTab(indexOfSlug(tabs, initialLegislatorSlug))
+  }, [legislatorsData, initialLegislatorSlug])
 
   const selectedLegislator = useMemo(() => {
     if (legislatorsData.length === 0 || !tabList[selectedTab]) return null
@@ -256,6 +277,8 @@ const TopicList: React.FC<TopicListProps> = ({
                   kind: 'combo',
                   title: `${selectedLegislator.name} x ${topicTitle}`,
                   combo: 'topicLegislator',
+                  source: 'topic',
+                  sessionTerms: followSessionTerms,
                   params: {
                     topicSlug,
                     legislatorSlug: selectedLegislator.slug,

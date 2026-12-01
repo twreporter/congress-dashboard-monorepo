@@ -24,6 +24,9 @@ import {
 import type { FollowingTabKey } from '@/components/following/constants'
 // utils
 import { notoSerif } from '@/utils/font'
+import { getLoginUrl } from '@/utils/get-login-url'
+// services
+import { useAuth } from '@/services/auth/auth-provider'
 
 const FollowingWrapper = styled.div`
   width: 100%;
@@ -107,7 +110,13 @@ export const Following: React.FC<FollowingProps> = ({
   selectedTab = DEFAULT_FOLLOWING_TAB,
 }) => {
   const router = useRouter()
+  const { status } = useAuth()
   const tabRefs = useRef<Record<string, HTMLDivElement | null>>({})
+
+  // The page only lists a member's own records.
+  useEffect(() => {
+    if (status === 'unauthenticated') router.replace(getLoginUrl())
+  }, [status, router])
 
   useEffect(() => {
     tabRefs.current[selectedTab]?.scrollIntoView({
@@ -148,7 +157,7 @@ export const Following: React.FC<FollowingProps> = ({
             ))}
           </TabsWrapper>
         </Tabs>
-        <Section />
+        {status === 'unauthenticated' ? null : <Section />}
       </FollowingContainer>
     </FollowingWrapper>
   )

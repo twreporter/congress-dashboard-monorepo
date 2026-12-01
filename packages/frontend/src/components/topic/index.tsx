@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 // twreporter
 import { TabletAndBelow } from '@twreporter/react-components/lib/rwd'
@@ -19,6 +19,8 @@ import {
   DesktopAside,
   TopicListContainer,
 } from '@/components/topic/styles'
+// constants
+import { SelectedQuery } from '@/constants/following'
 //  type
 import type { TopicData } from '@/types/topic'
 // custom hooks
@@ -56,6 +58,18 @@ const Topic: React.FC<TopicPageProps> = ({
 
   const { legislatorCount, legislatorsData, speechesByLegislator } =
     useTopicData(topic)
+
+  const initialLegislatorSlug = searchParams.get(SelectedQuery.Legislator)
+  // A follow of every session carries no session list.
+  const followSessionTerms = useMemo(() => {
+    const sessions = legislativeMeetingSessionState.legislativeMeetingSessions
+    return sessions.length > 0 && currentMeetingSession.length < sessions.length
+      ? currentMeetingSession
+      : undefined
+  }, [
+    currentMeetingSession,
+    legislativeMeetingSessionState.legislativeMeetingSessions,
+  ])
 
   const openFilter = () => {
     setIsFilterOpen((prev) => !prev)
@@ -137,6 +151,7 @@ const Topic: React.FC<TopicPageProps> = ({
           kind: 'combo',
           title: topic.title,
           combo: 'topic',
+          sessionTerms: followSessionTerms,
           params: {
             topicSlug: topic.slug,
             meetingTerm: currentMeetingTerm,
@@ -153,6 +168,8 @@ const Topic: React.FC<TopicPageProps> = ({
               speechesByLegislator={speechesByLegislator}
               currentMeetingTerm={currentMeetingTerm}
               currentMeetingSession={currentMeetingSession}
+              initialLegislatorSlug={initialLegislatorSlug}
+              followSessionTerms={followSessionTerms}
             />
           </TopicListContainer>
         </DesktopList>
@@ -189,6 +206,8 @@ const Topic: React.FC<TopicPageProps> = ({
               speechesByLegislator={speechesByLegislator}
               currentMeetingTerm={currentMeetingTerm}
               currentMeetingSession={currentMeetingSession}
+              initialLegislatorSlug={initialLegislatorSlug}
+              followSessionTerms={followSessionTerms}
             />
           </TopicListContainer>
           <Spacing $height={8} />

@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 // @twreporter
 import { TabletAndBelow } from '@twreporter/react-components/lib/rwd'
@@ -30,6 +30,7 @@ import { useLegislatorData } from '@/components/legislator/hooks/use-legislator-
 import { useLegislativeMeetingFilters } from '@/hooks/use-filters'
 // constants
 import { InternalRoutes } from '@/constants/routes'
+import { SelectedQuery } from '@/constants/following'
 
 type LegislatorProps = {
   legislatorData: Legislator
@@ -70,6 +71,18 @@ const Legislator: React.FC<LegislatorProps> = ({
   const openFilter = () => {
     setIsFilterOpen((prev) => !prev)
   }
+
+  const initialTopicSlug = searchParams.get(SelectedQuery.Topic)
+  // A follow of every session carries no session list.
+  const followSessionTerms = useMemo(() => {
+    const sessions = legislativeMeetingSessionState.legislativeMeetingSessions
+    return sessions.length > 0 && currentMeetingSession.length < sessions.length
+      ? currentMeetingSession
+      : undefined
+  }, [
+    currentMeetingSession,
+    legislativeMeetingSessionState.legislativeMeetingSessions,
+  ])
 
   const handleSubmit = () => {
     if (!legislator || !legislator.slug) {
@@ -162,6 +175,7 @@ const Legislator: React.FC<LegislatorProps> = ({
           title: legislator.name,
           type: 'legislativeYuanMember',
           targetId: legislatorData.id,
+          sessionTerms: followSessionTerms,
         }}
       >
         <DesktopContainer>
@@ -190,6 +204,8 @@ const Legislator: React.FC<LegislatorProps> = ({
                 speechesByTopic={speechesByTopic}
                 currentMeetingTerm={currentMeetingTerm}
                 currentMeetingSession={currentMeetingSession}
+                initialTopicSlug={initialTopicSlug}
+                followSessionTerms={followSessionTerms}
               />
             </ListContainer>
           </DesktopAsideRight>
@@ -216,6 +232,8 @@ const Legislator: React.FC<LegislatorProps> = ({
                 speechesByTopic={speechesByTopic}
                 currentMeetingTerm={currentMeetingTerm}
                 currentMeetingSession={currentMeetingSession}
+                initialTopicSlug={initialTopicSlug}
+                followSessionTerms={followSessionTerms}
               />
             </ListContainer>
             <RelatedLinkBlock relatedLink={legislator.relatedLink} />

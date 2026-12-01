@@ -24,6 +24,10 @@ import {
   SummaryHeader,
 } from '@/components/layout/speech-summary-list/layout'
 import TabNavigation from '@/components/layout/speech-summary-list/tab-navigation'
+import {
+  indexOfSlug,
+  pickInitialTabs,
+} from '@/components/layout/speech-summary-list/initial-tabs'
 import FollowMoreItems from '@/components/layout/speech-summary-list/follow-more-items'
 //  components
 import { groupSummary } from '@/components/sidebar'
@@ -102,6 +106,10 @@ type LegislatorListProps = {
   speechesByTopic: Record<string, SpeechDataForSidebar[]>
   currentMeetingTerm: number
   currentMeetingSession: number[]
+  // Topic to open on, e.g. from a saved legislator x topic follow.
+  initialTopicSlug?: string | null
+  // Sessions to save a follow with; undefined for all sessions.
+  followSessionTerms?: number[]
 }
 
 const LegislatorList: React.FC<LegislatorListProps> = ({
@@ -113,17 +121,26 @@ const LegislatorList: React.FC<LegislatorListProps> = ({
   speechesByTopic,
   currentMeetingTerm,
   currentMeetingSession,
+  initialTopicSlug,
+  followSessionTerms,
 }) => {
-  const [selectedTab, setSelectedTab] = useState(0)
   const [showFilter, setShowFilter] = useState(false)
 
   const [tabList, setTabList] = useState(() =>
-    mapToTabItems(topics).slice(0, maxTabs)
+    pickInitialTabs(mapToTabItems(topics), maxTabs, initialTopicSlug)
+  )
+  const [selectedTab, setSelectedTab] = useState(() =>
+    indexOfSlug(tabList, initialTopicSlug)
   )
   useEffect(() => {
-    setTabList(mapToTabItems(topics).slice(0, maxTabs))
-    setSelectedTab(0)
-  }, [topics])
+    const tabs = pickInitialTabs(
+      mapToTabItems(topics),
+      maxTabs,
+      initialTopicSlug
+    )
+    setTabList(tabs)
+    setSelectedTab(indexOfSlug(tabs, initialTopicSlug))
+  }, [topics, initialTopicSlug])
 
   const selectedTopic = useMemo(() => {
     if (topics.length === 0 || !tabList[selectedTab]) return null
@@ -251,6 +268,8 @@ const LegislatorList: React.FC<LegislatorListProps> = ({
                   kind: 'combo',
                   title: `${legislatorName} x ${selectedTopic.name}`,
                   combo: 'topicLegislator',
+                  source: 'legislator',
+                  sessionTerms: followSessionTerms,
                   params: {
                     topicSlug: selectedTopic.slug,
                     legislatorSlug,

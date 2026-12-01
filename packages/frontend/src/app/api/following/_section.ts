@@ -1,4 +1,5 @@
 import { CITY_LABEL } from '@twreporter/congress-dashboard-shared/lib/constants/city'
+import { getDistrictLabel } from '@twreporter/congress-dashboard-shared/lib/constants/city-district'
 import {
   CONSTITUENCY_LABEL,
   MEMBER_TYPE_LABEL as LEGISLATOR_TYPE_LABEL,
@@ -8,6 +9,7 @@ import {
 import { getImageLink } from '@/fetchers/utils'
 import { formatAdministrativeDistrict } from '@/utils/councilor'
 import { InternalRoutes } from '@/constants/routes'
+import { SelectedQuery } from '@/constants/following'
 import { cmsGraphQL, getFollowingType, listFollowing } from './_lib'
 import { getCombo, listComboFollowing } from './_combo'
 // types
@@ -320,11 +322,13 @@ const names = (list: ({ name?: string } | null | undefined)[]) =>
 const segment = (slug: string) => encodeURIComponent(slug)
 
 // 立法院 pages show one term, optionally narrowed down to some sessions. A
-// follow of all sessions carries no session filter.
+// follow of all sessions carries no session filter. `selected` names the tab
+// to open on.
 const legislativeHref = (
   path: string,
   term: number,
-  { allSessions, sessions }: SessionScoped
+  { allSessions, sessions }: SessionScoped,
+  selected?: Record<string, string>
 ) => {
   const params = new URLSearchParams({ meetingTerm: String(term) })
   const sessionTerms = (sessions ?? [])
@@ -333,20 +337,54 @@ const legislativeHref = (
   if (allSessions === false && sessionTerms.length > 0) {
     params.set('sessionTerm', JSON.stringify(sessionTerms))
   }
+  Object.entries(selected ?? {}).forEach(([key, value]) =>
+    params.set(key, value)
+  )
   return `${path}?${params}`
 }
 
-const legislatorHref = (slug: string, term: number, scope: SessionScoped) =>
-  legislativeHref(`${InternalRoutes.Legislator}/${segment(slug)}`, term, scope)
+const legislatorHref = (
+  slug: string,
+  term: number,
+  scope: SessionScoped,
+  topicSlug?: string
+) =>
+  legislativeHref(
+    `${InternalRoutes.Legislator}/${segment(slug)}`,
+    term,
+    scope,
+    topicSlug ? { [SelectedQuery.Topic]: topicSlug } : undefined
+  )
 
-const topicHref = (slug: string, term: number, scope: SessionScoped) =>
-  legislativeHref(`${InternalRoutes.Topic}/${segment(slug)}`, term, scope)
+const topicHref = (
+  slug: string,
+  term: number,
+  scope: SessionScoped,
+  legislatorSlug?: string
+) =>
+  legislativeHref(
+    `${InternalRoutes.Topic}/${segment(slug)}`,
+    term,
+    scope,
+    legislatorSlug ? { [SelectedQuery.Legislator]: legislatorSlug } : undefined
+  )
 
-const councilorHref = (city: string, slug: string) =>
-  `${InternalRoutes.Councilor(segment(city))}/${segment(slug)}`
+const withSelected = (path: string, key: string, slug?: string) =>
+  slug ? `${path}?${new URLSearchParams({ [key]: slug })}` : path
 
-const councilTopicHref = (city: string, slug: string) =>
-  `${InternalRoutes.CouncilTopic(segment(city))}/${segment(slug)}`
+const councilorHref = (city: string, slug: string, topicSlug?: string) =>
+  withSelected(
+    `${InternalRoutes.Councilor(segment(city))}/${segment(slug)}`,
+    SelectedQuery.Topic,
+    topicSlug
+  )
+
+const councilTopicHref = (city: string, slug: string, councilorSlug?: string) =>
+  withSelected(
+    `${InternalRoutes.CouncilTopic(segment(city))}/${segment(slug)}`,
+    SelectedQuery.Councilor,
+    councilorSlug
+  )
 
 // ---------------------------------------------------------------------------
 // Row -> stat query & UI model
@@ -462,8 +500,18 @@ const toInfo = (
         // The pair opens on the page it was followed from.
         href:
           r.source === 'legislator'
-            ? legislatorHref(r.legislator.slug, r.legislativeMeeting.term, r)
-            : topicHref(r.topic.slug, r.legislativeMeeting.term, r),
+            ? legislatorHref(
+                r.legislator.slug,
+                r.legislativeMeeting.term,
+                r,
+                r.topic.slug
+              )
+            : topicHref(
+                r.topic.slug,
+                r.legislativeMeeting.term,
+                r,
+                r.legislator.slug
+              ),
         ...stats,
       }
     }
@@ -489,8 +537,16 @@ const toInfo = (
         district: cityLabel(r.councilMeeting.city),
         href:
           r.source === 'councilor'
-            ? councilorHref(r.councilMeeting.city, r.councilor.slug)
-            : councilTopicHref(r.councilMeeting.city, r.councilTopic.slug),
+            ? councilorHref(
+                r.councilMeeting.city,
+                r.councilor.slug,
+                r.councilTopic.slug
+              )
+            : councilTopicHref(
+                r.councilMeeting.city,
+                r.councilTopic.slug,
+                r.councilor.slug
+              ),
         ...stats,
       }
     }
@@ -553,7 +609,12 @@ const toPeople = (
       member.councilMeeting.term
     } 屆｜${formatAdministrativeDistrict({
       city: member.city as CouncilDistrict,
-      administrativeDistrict: member.administrativeDistrict ?? [],
+      administrativeDistrict: (member.administrativeDistrict ?? [])
+        .map((district) =>
+          getDistrictLabel(member.city as CouncilDistrict, district)
+        )
+        // Omit district codes that have no corresponding label.
+        .filter((label): label is string => Boolean(label)),
       memberType: member.type,
     })}`,
     createdAt,

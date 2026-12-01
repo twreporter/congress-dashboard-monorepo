@@ -24,6 +24,8 @@ type MemberTarget = TargetBase & {
     | 'speech'
     | 'councilBill'
   targetId: string
+  /** Sessions a legislator page is narrowed to; omit for all sessions. */
+  sessionTerms?: number[]
 }
 
 /**
@@ -34,6 +36,13 @@ type ComboTarget = TargetBase & {
   kind: 'combo'
   combo: 'topic' | 'councilTopic' | 'topicLegislator' | 'councilTopicCouncilor'
   params: Record<string, string | number>
+  /** Page the pair is followed from; where its saved card opens. */
+  source?: 'topic' | 'legislator' | 'councilor'
+  /**
+   * Sessions the page is narrowed to. Only sent when following; omit for all
+   * sessions. It is not part of the follow's identity.
+   */
+  sessionTerms?: number[]
 }
 
 export type FollowTarget = MemberTarget | ComboTarget
@@ -48,7 +57,10 @@ const resolveEndpoints = (target: FollowTarget) => {
         targetId: target.targetId,
       })}`,
       addUrl: base,
-      addBody: { targetId: target.targetId },
+      addBody: {
+        targetId: target.targetId,
+        ...(target.sessionTerms ? { sessionTerms: target.sessionTerms } : {}),
+      },
       removeUrl: `${base}/${target.targetId}`,
     }
   }
@@ -60,7 +72,11 @@ const resolveEndpoints = (target: FollowTarget) => {
   return {
     statusUrl: `${base}?${query}`,
     addUrl: base,
-    addBody: target.params,
+    addBody: {
+      ...target.params,
+      ...(target.source ? { source: target.source } : {}),
+      ...(target.sessionTerms ? { sessionTerms: target.sessionTerms } : {}),
+    },
     removeUrl: `${base}?${query}`,
   }
 }
