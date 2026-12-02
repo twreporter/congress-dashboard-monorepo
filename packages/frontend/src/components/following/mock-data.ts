@@ -1,3 +1,4 @@
+// need to remove after home page api
 export const MOCK_AVATAR = 'https://lawmaker.twreporter.org/images/110007.jpg'
 export const MOCK_PARTY_AVATAR =
   'https://lawmaker.twreporter.org/images/JISgLBhivHWdd0lB9cWimg.png'
