@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.16](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.15...@twreporter/congress-dashboard-frontend@1.15.0-beta.16) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** login widget url ([96c5e7f](https://github.com/twreporter/congress-dashboard-monorepo/commit/96c5e7f5dc87ddba87fe4286111c68a6f6946257))
+
 # [1.15.0-beta.15](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.14...@twreporter/congress-dashboard-frontend@1.15.0-beta.15) (2026-12-02)
 
 ### Bug Fixes
