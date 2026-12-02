@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.19](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.18...@twreporter/congress-dashboard-frontend@1.15.0-beta.19) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** replace origin header check with isSameOrigin function ([12b6771](https://github.com/twreporter/congress-dashboard-monorepo/commit/12b6771ad2628b37b17bf22a9b55d220607b802a))
+
 # [1.15.0-beta.18](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.17...@twreporter/congress-dashboard-frontend@1.15.0-beta.18) (2026-12-02)
 
 ### Bug Fixes
