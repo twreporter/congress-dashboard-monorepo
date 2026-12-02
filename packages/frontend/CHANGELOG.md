@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.15](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.14...@twreporter/congress-dashboard-frontend@1.15.0-beta.15) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** following people fake href ([a9f4338](https://github.com/twreporter/congress-dashboard-monorepo/commit/a9f433869a3775c42ab8ae8686fef71a112cd797))
+- **frontend:** keep mock data for new home page ([2d70c7f](https://github.com/twreporter/congress-dashboard-monorepo/commit/2d70c7fa7cfdd38f3e69b768dd62feb177ca4d8c))
+
 # [1.15.0-beta.14](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.13...@twreporter/congress-dashboard-frontend@1.15.0-beta.14) (2026-12-02)
 
 ### Bug Fixes
