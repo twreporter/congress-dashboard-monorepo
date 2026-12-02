@@ -5,6 +5,7 @@ import {
   createFollowing,
   getFollowingType,
   hasSessions,
+  isSameOrigin,
   listFollowing,
   meetingOfLegislativeYuanMember,
   parsePagination,
@@ -56,7 +57,7 @@ export async function GET(request: NextRequest, { params }: Context) {
 export async function POST(request: NextRequest, { params }: Context) {
   const followingType = getFollowingType((await params).type)
   if (!followingType) return errorResponse(400, 'Invalid following type')
-  if (request.headers.get('origin') !== request.nextUrl.origin) {
+  if (!isSameOrigin(request)) {
     return errorResponse(403, 'Invalid origin')
   }
 

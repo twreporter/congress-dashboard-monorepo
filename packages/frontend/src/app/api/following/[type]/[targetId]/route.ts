@@ -4,6 +4,7 @@ import {
   authenticatedUserId,
   deleteFollowing,
   getFollowingType,
+  isSameOrigin,
   listFollowing,
   validId,
 } from '../../_lib'
@@ -20,7 +21,7 @@ export async function DELETE(
       { status: 400 }
     )
   }
-  if (request.headers.get('origin') !== request.nextUrl.origin) {
+  if (!isSameOrigin(request)) {
     return NextResponse.json(
       { status: 'error', message: 'Invalid origin' },
       { status: 403 }
