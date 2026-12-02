@@ -7,6 +7,7 @@ type SpeechBaseData = {
 }
 
 export type CouncilSpeechFromRes = SpeechBaseData & {
+  id: string
   speechGroup?: string
   councilMeeting?: { id: string }
   summary?: string

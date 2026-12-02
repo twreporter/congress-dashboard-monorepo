@@ -10,10 +10,16 @@ import {
   Title,
   Body,
   SummarySection,
+  SummaryCount,
+  SummaryHeader,
   EmptyStateColumn,
   EmptyStateText,
 } from '@/components/layout/speech-summary-list/layout'
 import TabNavigation from '@/components/layout/speech-summary-list/tab-navigation'
+import {
+  indexOfSlug,
+  pickInitialTabs,
+} from '@/components/layout/speech-summary-list/initial-tabs'
 import FollowMoreItems from '@/components/layout/speech-summary-list/follow-more-items'
 import CardsOfTheYear, {
   type SummaryCardProps,
@@ -41,10 +47,10 @@ import {
   FilterMask,
   FilterBox,
 } from '@/components/legislator/legislator-list'
-import { colorGrayscale } from '@twreporter/core/lib/constants/color'
 import { P1 } from '@twreporter/react-components/lib/text/paragraph'
 import { ZIndex } from '@/styles/z-index'
 import ContentFilterControl from '@/components/councilor/content-filter-control'
+import FollowPillButton from '@/components/general-article/follow-pill-button'
 import useFloatingContentFilter from '@/components/councilor/hook/use-floating-content-filter'
 import mq from '@twreporter/core/lib/utils/media-query'
 
@@ -54,11 +60,6 @@ const workFilterLabel: Record<WorkFilter, string> = {
   speech: '發言',
   bill: '議案',
 }
-
-const SummaryCount = styled(P1)`
-  color: ${colorGrayscale.gray700};
-  margin-bottom: -8px !important;
-`
 
 const FixedContentFilter = styled.div<{ $show: boolean; $left: number | null }>`
   display: flex;
@@ -97,32 +98,44 @@ const prepareWorkCardProps = (work: CouncilWorkMeta[]): SummaryCardProps[] =>
 type TopicListProps = {
   districtSlug: CouncilDistrict
   councilMeetingId: number
+  councilMeetingTerm: number
   councilor: {
     slug: string
     name: string
     note?: string
   }
   topics: CouncilTopicForFilter[]
+  // Topic to open on, e.g. from a saved councilor x topic follow.
+  initialTopicSlug?: string | null
 }
 
 const TopicList: React.FC<TopicListProps> = ({
   districtSlug,
   councilMeetingId,
+  councilMeetingTerm,
   councilor,
   topics,
+  initialTopicSlug,
 }) => {
-  const [selectedTab, setSelectedTab] = useState(0)
   const [showFilter, setShowFilter] = useState(false)
   const [workFilter, setWorkFilter] = useState<WorkFilter>('all')
 
   const [tabList, setTabList] = useState(() =>
-    mapToTabItems(topics).slice(0, maxTabs)
+    pickInitialTabs(mapToTabItems(topics), maxTabs, initialTopicSlug)
+  )
+  const [selectedTab, setSelectedTab] = useState(() =>
+    indexOfSlug(tabList, initialTopicSlug)
   )
 
   useEffect(() => {
-    setTabList(mapToTabItems(topics).slice(0, maxTabs))
-    setSelectedTab(0)
-  }, [topics])
+    const tabs = pickInitialTabs(
+      mapToTabItems(topics),
+      maxTabs,
+      initialTopicSlug
+    )
+    setTabList(tabs)
+    setSelectedTab(indexOfSlug(tabs, initialTopicSlug))
+  }, [topics, initialTopicSlug])
 
   const selectedTopic = useMemo(() => {
     if (topics.length === 0 || !tabList[selectedTab]) return null
@@ -241,14 +254,34 @@ const TopicList: React.FC<TopicListProps> = ({
         {!workState.isLoading && !workState.error ? (
           <>
             <SummarySection>
-              <SummaryCount
-                weight={P1.Weight.BOLD}
-                text={`共 ${workState.speechCount} 筆發言${
-                  workState.billCount === 0
-                    ? ''
-                    : `、${workState.billCount} 筆議案`
-                }`}
-              />
+              <SummaryHeader>
+                <SummaryCount
+                  weight={P1.Weight.BOLD}
+                  text={`共 ${workState.speechCount} 筆發言${
+                    workState.billCount === 0
+                      ? ''
+                      : `、${workState.billCount} 筆議案`
+                  }`}
+                />
+                {selectedTopic ? (
+                  <FollowPillButton
+                    text="追蹤此組合"
+                    followingText="已追蹤組合"
+                    target={{
+                      kind: 'combo',
+                      title: `${councilor.name} x ${selectedTopic.name}`,
+                      combo: 'councilTopicCouncilor',
+                      source: 'councilor',
+                      params: {
+                        councilTopicSlug: selectedTopic.slug,
+                        councilorSlug: councilor.slug,
+                        city: districtSlug,
+                        meetingTerm: councilMeetingTerm,
+                      },
+                    }}
+                  />
+                ) : null}
+              </SummaryHeader>
               {workByMonth.length === 0 ? (
                 <EmptyStateColumn>
                   <EmptyStateText

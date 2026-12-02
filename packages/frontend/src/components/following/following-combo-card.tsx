@@ -1,5 +1,6 @@
 'use client'
 import React, { type FC } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import styled from 'styled-components'
 // @twreporter
@@ -69,12 +70,13 @@ const SectionList = styled.div`
   border-bottom: 1px solid ${colorGrayscale.gray200};
 `
 
-const Section = styled.div`
+const Section = styled(Link)`
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 16px;
   border-radius: 4px;
+  text-decoration: none;
   background: rgba(241, 241, 241, 0.5);
   cursor: pointer;
   &:hover {
@@ -97,9 +99,27 @@ const ButtonContainer = styled.div`
   padding: 0 16px 0 12px;
 `
 
-const EmptyState = styled(P1)`
-  padding: 0 16px;
-  color: ${colorGrayscale.gray800};
+const EmptyState = styled.div`
+  width: 100%;
+  height: 341px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`
+
+const EmptyStateText = styled(P1)`
+  color: ${colorGrayscale.gray700};
+`
+
+const EmptyStateLinkContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+`
+
+const EmptyStateLink = styled(Link)`
+  color: ${colorGrayscale.gray700};
+  text-decoration: underline;
 `
 
 const TYPE = {
@@ -107,13 +127,15 @@ const TYPE = {
   TOPIC: 'topic',
 } as const
 type FollowingInfo = {
+  id?: string
   title: string
   description: string
   billCount?: number
   speechCount?: number
-  latestDataDate: string
+  latestDataDate?: string
   scope?: 'legislative' | 'local'
   district?: string
+  href: string
 }
 type FollowingComboCardProps = {
   type: (typeof TYPE)[keyof typeof TYPE]
@@ -139,7 +161,7 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
         <>
           <SectionList>
             {followingInfos.map((info, index) => (
-              <Section key={index}>
+              <Section key={info.id ?? index} href={info.href}>
                 <SectionTitle text={info.title} />
                 <SectionDescription>
                   <P1
@@ -147,11 +169,25 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
                       info.description
                     }`}
                   />
-                  <P1
-                    text={`共 ${info.speechCount ?? 0} 筆發言、${
-                      info.billCount ?? 0
-                    } 筆議案｜最新資料：${info.latestDataDate}`}
-                  />
+                  {info.speechCount !== undefined ||
+                  info.billCount !== undefined ||
+                  info.latestDataDate ? (
+                    <P1
+                      text={[
+                        info.speechCount !== undefined ||
+                        info.billCount !== undefined
+                          ? `共 ${info.speechCount ?? 0} 筆發言、${
+                              info.billCount ?? 0
+                            } 筆議案`
+                          : '',
+                        info.latestDataDate
+                          ? `最新資料：${info.latestDataDate}`
+                          : '',
+                      ]
+                        .filter(Boolean)
+                        .join('｜')}
+                    />
+                  ) : null}
                 </SectionDescription>
               </Section>
             ))}
@@ -165,7 +201,18 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
           </ButtonContainer>
         </>
       ) : (
-        <EmptyState text="目前尚無追蹤的項目" />
+        <EmptyState>
+          <EmptyStateText
+            text={`你還沒有追蹤任何「${
+              type === TYPE.COMBO ? '人物 ✕ 議題' : '議題'
+            }」`}
+          />
+          <EmptyStateLinkContainer>
+            <EmptyStateText text="前往" />
+            <EmptyStateLink href="/">首頁</EmptyStateLink>
+            <EmptyStateText text="探索更多內容" />
+          </EmptyStateLinkContainer>
+        </EmptyState>
       )}
     </Container>
   )

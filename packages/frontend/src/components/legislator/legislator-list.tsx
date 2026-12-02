@@ -9,6 +9,7 @@ import {
   colorOpacity,
 } from '@twreporter/core/lib/constants/color'
 import mq from '@twreporter/core/lib/utils/media-query'
+import { P1 } from '@twreporter/react-components/lib/text/paragraph'
 // Common components
 import {
   Container,
@@ -19,8 +20,14 @@ import {
   EmptyStateColumn,
   EmptyStateTitle,
   EmptyStateText,
+  SummaryCount,
+  SummaryHeader,
 } from '@/components/layout/speech-summary-list/layout'
 import TabNavigation from '@/components/layout/speech-summary-list/tab-navigation'
+import {
+  indexOfSlug,
+  pickInitialTabs,
+} from '@/components/layout/speech-summary-list/initial-tabs'
 import FollowMoreItems from '@/components/layout/speech-summary-list/follow-more-items'
 //  components
 import { groupSummary } from '@/components/sidebar'
@@ -31,6 +38,7 @@ import { Legislator } from '@/components/sidebar/follow-more'
 import { Loader } from '@/components/loader'
 import FilterModal from '@/components/sidebar/filter-modal'
 import { FollowMoreErrorState } from '@/components/sidebar/error-state'
+import FollowPillButton from '@/components/general-article/follow-pill-button'
 // type
 import type { TabProps } from '@/components/sidebar/type'
 import type { SpeechDataForSidebar } from '@/types/speech'
@@ -98,6 +106,10 @@ type LegislatorListProps = {
   speechesByTopic: Record<string, SpeechDataForSidebar[]>
   currentMeetingTerm: number
   currentMeetingSession: number[]
+  // Topic to open on, e.g. from a saved legislator x topic follow.
+  initialTopicSlug?: string | null
+  // Sessions to save a follow with; undefined for all sessions.
+  followSessionTerms?: number[]
 }
 
 const LegislatorList: React.FC<LegislatorListProps> = ({
@@ -109,17 +121,26 @@ const LegislatorList: React.FC<LegislatorListProps> = ({
   speechesByTopic,
   currentMeetingTerm,
   currentMeetingSession,
+  initialTopicSlug,
+  followSessionTerms,
 }) => {
-  const [selectedTab, setSelectedTab] = useState(0)
   const [showFilter, setShowFilter] = useState(false)
 
   const [tabList, setTabList] = useState(() =>
-    mapToTabItems(topics).slice(0, maxTabs)
+    pickInitialTabs(mapToTabItems(topics), maxTabs, initialTopicSlug)
+  )
+  const [selectedTab, setSelectedTab] = useState(() =>
+    indexOfSlug(tabList, initialTopicSlug)
   )
   useEffect(() => {
-    setTabList(mapToTabItems(topics).slice(0, maxTabs))
-    setSelectedTab(0)
-  }, [topics])
+    const tabs = pickInitialTabs(
+      mapToTabItems(topics),
+      maxTabs,
+      initialTopicSlug
+    )
+    setTabList(tabs)
+    setSelectedTab(indexOfSlug(tabs, initialTopicSlug))
+  }, [topics, initialTopicSlug])
 
   const selectedTopic = useMemo(() => {
     if (topics.length === 0 || !tabList[selectedTab]) return null
@@ -131,6 +152,10 @@ const LegislatorList: React.FC<LegislatorListProps> = ({
     () => (selectedTopic ? `${selectedTopic.name} 主題的其他人：` : ''),
     [selectedTopic]
   )
+
+  const speechCount = selectedTopic
+    ? speechesByTopic[selectedTopic.slug]?.length ?? 0
+    : 0
 
   const summaryGroupByYear = useMemo(() => {
     if (!selectedTopic) return []
@@ -230,6 +255,30 @@ const LegislatorList: React.FC<LegislatorListProps> = ({
       />
       <Body>
         <SummarySection>
+          <SummaryHeader>
+            <SummaryCount
+              weight={P1.Weight.BOLD}
+              text={`共 ${speechCount} 筆發言`}
+            />
+            {selectedTopic ? (
+              <FollowPillButton
+                text="追蹤此組合"
+                followingText="已追蹤組合"
+                target={{
+                  kind: 'combo',
+                  title: `${legislatorName} x ${selectedTopic.name}`,
+                  combo: 'topicLegislator',
+                  source: 'legislator',
+                  sessionTerms: followSessionTerms,
+                  params: {
+                    topicSlug: selectedTopic.slug,
+                    legislatorSlug,
+                    meetingTerm: currentMeetingTerm,
+                  },
+                }}
+              />
+            ) : null}
+          </SummaryHeader>
           {summaryGroupByYear.map(
             (props: CardsOfTheYearProps, index: number) => (
               <CardsOfTheYear {...props} key={`summary-of-the-year-${index}`} />

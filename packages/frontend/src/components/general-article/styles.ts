@@ -68,6 +68,12 @@ export const IvodBlock = styled.div`
   padding: 16px 0;
 `
 
+export const FollowAndSource = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+`
+
 export const IvodSwitchBlock = styled.div`
   display: flex;
   flex-direction: row;

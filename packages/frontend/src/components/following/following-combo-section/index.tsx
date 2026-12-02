@@ -1,5 +1,5 @@
 'use client'
-import React, { type FC, useState } from 'react'
+import React, { type FC } from 'react'
 import styled from 'styled-components'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
@@ -7,14 +7,12 @@ import mq from '@twreporter/core/lib/utils/media-query'
 import { FollowingTopicCard } from '@/components/following/following-topic-card'
 import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
+import { EmptyState } from '@/components/following/empty-state'
+import { SectionLoading } from '@/components/following/section/loading'
 // constants
-import {
-  DEFAULT_FOLLOWING_SCOPE,
-  matchesScope,
-  type FollowingScope,
-} from '@/components/following/constants'
-// mock data
-import { MOCK_COMBO_LIST } from '@/components/following/mock-data'
+import { FOLLOWING_SCOPE } from '@/components/following/constants'
+// hooks
+import { useFollowingPage } from '@/components/following/hook/use-following'
 
 const Container = styled.div`
   display: flex;
@@ -46,35 +44,53 @@ const CardWrapper = styled.div`
 `
 
 export const FollowingComboSection: FC = () => {
-  const [scope, setScope] = useState<FollowingScope>(DEFAULT_FOLLOWING_SCOPE)
-  const comboList = MOCK_COMBO_LIST.filter((combo) =>
-    matchesScope(scope, combo.scope)
-  ).slice(0, 10)
+  const {
+    items: comboList,
+    isLoading,
+    scope,
+    onScopeChange,
+    currentPage,
+    totalPages,
+    handleClickPrev,
+    handleClickNext,
+  } = useFollowingPage('combo')
+  if (isLoading) return <SectionLoading />
   return (
     <Container>
       <CardSection>
-        <CardWrapper>
-          {comboList.map((combo, index) => (
-            <FollowingTopicCard
-              key={index}
-              {...combo}
-              topicType={FollowingTopicCard.TopicType.COMBO}
-              type={
-                combo.scope === 'local'
-                  ? FollowingTopicCard.Type.LOCAL
-                  : FollowingTopicCard.Type.LEGISLATIVE
-              }
+        {comboList.length === 0 ? (
+          <>
+            {scope !== FOLLOWING_SCOPE.ALL ? (
+              <SectionFilter activeKey={scope} onChange={onScopeChange} />
+            ) : null}
+            <EmptyState emptyType="「人物 ✕ 議題」" />
+          </>
+        ) : (
+          <>
+            <CardWrapper>
+              {comboList.map((combo) => (
+                <FollowingTopicCard
+                  key={combo.id}
+                  {...combo}
+                  topicType={FollowingTopicCard.TopicType.COMBO}
+                  type={
+                    combo.scope === 'local'
+                      ? FollowingTopicCard.Type.LOCAL
+                      : FollowingTopicCard.Type.LEGISLATIVE
+                  }
+                />
+              ))}
+            </CardWrapper>
+            <SectionFilter activeKey={scope} onChange={onScopeChange} />
+            <SectionPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              handleClickPrev={handleClickPrev}
+              handleClickNext={handleClickNext}
             />
-          ))}
-        </CardWrapper>
-        <SectionFilter activeKey={scope} onChange={setScope} />
+          </>
+        )}
       </CardSection>
-      <SectionPagination
-        currentPage={1}
-        totalPages={10}
-        handleClickPrev={() => {}}
-        handleClickNext={() => {}}
-      />
     </Container>
   )
 }

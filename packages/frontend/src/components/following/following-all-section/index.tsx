@@ -2,6 +2,7 @@
 import React, { useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import styled from 'styled-components'
+import Link from 'next/link'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
 import { colorGrayscale } from '@twreporter/core/lib/constants/color'
@@ -10,6 +11,7 @@ import {
   DesktopAndAbove,
 } from '@twreporter/react-components/lib/rwd'
 import { PillButton } from '@twreporter/react-components/lib/button'
+import { P1 } from '@twreporter/react-components/lib/text/paragraph'
 // components
 import { FollowingComboCard } from '@/components/following/following-combo-card'
 import { FollowingArticleCard } from '@/components/following/following-article-card'
@@ -19,13 +21,8 @@ import {
   FOLLOWING_TAB,
   getFollowingTabPath,
 } from '@/components/following/constants'
-import {
-  MOCK_COMBO_LIST,
-  MOCK_TOPIC_LIST,
-  MOCK_PEOPLE_LIST,
-  MOCK_SPEECH_LIST,
-  MOCK_BILL_LIST,
-} from '@/components/following/mock-data'
+import { SectionLoading } from '@/components/following/section/loading'
+import { useFollowingSection } from '@/components/following/hook/use-following'
 // styles
 import {
   SectionWrapper,
@@ -60,14 +57,15 @@ const PeopleSection = styled.div`
   width: 100%;
 `
 
-const FollowingPeopleCardWrapper = styled.div`
+const FollowingPeopleCardWrapper = styled.div<{ $isEmpty?: boolean }>`
   display: flex;
   flex-direction: column;
   padding-top: 20px;
   padding-bottom: 24px;
   gap: 20px;
   ${mq.tabletAndAbove`
-    display: grid;
+    display: ${({ $isEmpty }: { $isEmpty?: boolean }) =>
+      $isEmpty ? 'flex' : 'grid'};
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
   `}
@@ -134,17 +132,36 @@ const MoreButton = styled(PillButton)`
   `}
 `
 
-const COMBO_LIST = MOCK_COMBO_LIST.slice(0, 2)
-const TOPIC_LIST = MOCK_TOPIC_LIST.slice(0, 2)
-const PEOPLE_LIST = MOCK_PEOPLE_LIST.slice(0, 4)
-const ARTICLE_LIST = [
-  { ...MOCK_SPEECH_LIST[0], type: FollowingArticleCard.Type.SPEECH },
-  { ...MOCK_BILL_LIST[0], type: FollowingArticleCard.Type.BILL },
-  { ...MOCK_SPEECH_LIST[1], type: FollowingArticleCard.Type.SPEECH },
-]
+const EmptyState = styled.div`
+  margin-top: 160px;
+  margin-bottom: 160px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+`
+
+const EmptyStateText = styled(P1)`
+  color: ${colorGrayscale.gray700};
+`
+
+const EmptyStateLinkContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+`
+
+const EmptyStateLink = styled(Link)`
+  color: ${colorGrayscale.gray700};
+  text-decoration: underline;
+`
 
 export const FollowingAllSection = () => {
   const router = useRouter()
+  const combo = useFollowingSection('combo', { pageSize: 2 })
+  const topic = useFollowingSection('topic', { pageSize: 2 })
+  const people = useFollowingSection('people', { pageSize: 4 })
+  const article = useFollowingSection('article', { pageSize: 3 })
 
   const goToTab = useCallback(
     (key: string) => {
@@ -152,6 +169,19 @@ export const FollowingAllSection = () => {
     },
     [router]
   )
+
+  if (
+    combo.isLoading ||
+    topic.isLoading ||
+    people.isLoading ||
+    article.isLoading
+  )
+    return <SectionLoading />
+
+  const COMBO_LIST = combo.items
+  const TOPIC_LIST = topic.items
+  const PEOPLE_LIST = people.items
+  const ARTICLE_LIST = article.items
 
   return (
     <SectionWrapper>
@@ -163,12 +193,12 @@ export const FollowingAllSection = () => {
         <TopicCardContainer>
           <FollowingComboCard
             type={FollowingComboCard.Type.COMBO}
-            count={MOCK_COMBO_LIST.length}
+            count={combo.total}
             followingInfos={COMBO_LIST}
           />
           <FollowingComboCard
             type={FollowingComboCard.Type.TOPIC}
-            count={MOCK_TOPIC_LIST.length}
+            count={topic.total}
             followingInfos={TOPIC_LIST}
           />
         </TopicCardContainer>
@@ -178,41 +208,56 @@ export const FollowingAllSection = () => {
           <SectionTitle text="你追蹤的人" />
           <SectionDescription text="查看你關注的立委與議員" />
         </div>
-        <FollowingPeopleCardWrapper>
-          {PEOPLE_LIST.map((people) => {
-            const type =
-              people.type === 'councilor'
-                ? FollowingPeopleCard.Type.COUNCILOR
-                : FollowingPeopleCard.Type.LEGISLATOR
-            return (
-              <React.Fragment key={people.name}>
-                <TabletAndBelow>
-                  <FollowingPeopleCard
-                    {...people}
-                    type={type}
-                    size={FollowingPeopleCard.Size.S}
-                  />
-                </TabletAndBelow>
-                <DesktopAndAbove>
-                  <FollowingPeopleCard
-                    {...people}
-                    type={type}
-                    size={FollowingPeopleCard.Size.L}
-                  />
-                </DesktopAndAbove>
-              </React.Fragment>
-            )
-          })}
+        <FollowingPeopleCardWrapper $isEmpty={PEOPLE_LIST.length === 0}>
+          {PEOPLE_LIST.length === 0 ? (
+            <EmptyState>
+              <EmptyStateText text="你還沒有追蹤任何立委或議員" />
+              <EmptyStateLinkContainer>
+                <EmptyStateText text="前往" />
+                <EmptyStateLink href="/">首頁</EmptyStateLink>
+                <EmptyStateText text="探索更多內容" />
+              </EmptyStateLinkContainer>
+            </EmptyState>
+          ) : (
+            <>
+              {PEOPLE_LIST.map((people) => {
+                const type =
+                  people.type === 'councilor'
+                    ? FollowingPeopleCard.Type.COUNCILOR
+                    : FollowingPeopleCard.Type.LEGISLATOR
+                return (
+                  <React.Fragment key={people.id}>
+                    <TabletAndBelow>
+                      <FollowingPeopleCard
+                        {...people}
+                        type={type}
+                        size={FollowingPeopleCard.Size.S}
+                      />
+                    </TabletAndBelow>
+                    <DesktopAndAbove>
+                      <FollowingPeopleCard
+                        {...people}
+                        type={type}
+                        size={FollowingPeopleCard.Size.L}
+                      />
+                    </DesktopAndAbove>
+                  </React.Fragment>
+                )
+              })}
+            </>
+          )}
         </FollowingPeopleCardWrapper>
-        <MoreButtonContainer>
-          <MoreButton
-            text="查看全部"
-            type={PillButton.Type.SECONDARY}
-            size={PillButton.Size.L}
-            style={PillButton.Style.DARK}
-            onClick={() => goToTab(FOLLOWING_TAB.PEOPLE)}
-          />
-        </MoreButtonContainer>
+        {PEOPLE_LIST.length !== 0 && (
+          <MoreButtonContainer>
+            <MoreButton
+              text="查看全部"
+              type={PillButton.Type.SECONDARY}
+              size={PillButton.Size.L}
+              style={PillButton.Style.DARK}
+              onClick={() => goToTab(FOLLOWING_TAB.PEOPLE)}
+            />
+          </MoreButtonContainer>
+        )}
       </PeopleSection>
       <SpeechSection>
         <div>
@@ -220,34 +265,47 @@ export const FollowingAllSection = () => {
           <SectionDescription text="查看你關注的發言全文與議案" />
         </div>
         <FollowingArticleSection>
-          <FollowingArticleCardWrapper>
-            {ARTICLE_LIST.map((article, index) =>
-              // only show the third article on desktop and above
-              index < 2 ? (
-                <FollowingArticleCard key={article.title} {...article} />
-              ) : (
-                <DesktopAndAbove key={article.title}>
-                  <FollowingArticleCard {...article} />
-                </DesktopAndAbove>
-              )
-            )}
-          </FollowingArticleCardWrapper>
-          <MoreButtonContainer>
-            <MoreButton
-              text="查看全部發言"
-              type={PillButton.Type.SECONDARY}
-              size={PillButton.Size.L}
-              style={PillButton.Style.DARK}
-              onClick={() => goToTab(FOLLOWING_TAB.SPEECH)}
-            />
-            <MoreButton
-              text="查看全部議案"
-              type={PillButton.Type.SECONDARY}
-              size={PillButton.Size.L}
-              style={PillButton.Style.DARK}
-              onClick={() => goToTab(FOLLOWING_TAB.BILL)}
-            />
-          </MoreButtonContainer>
+          {ARTICLE_LIST.length === 0 ? (
+            <EmptyState>
+              <EmptyStateText text="你還沒有追蹤任何發言全文或議案" />
+              <EmptyStateLinkContainer>
+                <EmptyStateText text="前往" />
+                <EmptyStateLink href="/">首頁</EmptyStateLink>
+                <EmptyStateText text="探索更多內容" />
+              </EmptyStateLinkContainer>
+            </EmptyState>
+          ) : (
+            <>
+              <FollowingArticleCardWrapper>
+                {ARTICLE_LIST.map((article, index) =>
+                  // only show the third article on desktop and above
+                  index < 2 ? (
+                    <FollowingArticleCard key={article.id} {...article} />
+                  ) : (
+                    <DesktopAndAbove key={article.id}>
+                      <FollowingArticleCard {...article} />
+                    </DesktopAndAbove>
+                  )
+                )}
+              </FollowingArticleCardWrapper>
+              <MoreButtonContainer>
+                <MoreButton
+                  text="查看全部發言"
+                  type={PillButton.Type.SECONDARY}
+                  size={PillButton.Size.L}
+                  style={PillButton.Style.DARK}
+                  onClick={() => goToTab(FOLLOWING_TAB.SPEECH)}
+                />
+                <MoreButton
+                  text="查看全部議案"
+                  type={PillButton.Type.SECONDARY}
+                  size={PillButton.Size.L}
+                  style={PillButton.Style.DARK}
+                  onClick={() => goToTab(FOLLOWING_TAB.BILL)}
+                />
+              </MoreButtonContainer>
+            </>
+          )}
         </FollowingArticleSection>
       </SpeechSection>
     </SectionWrapper>

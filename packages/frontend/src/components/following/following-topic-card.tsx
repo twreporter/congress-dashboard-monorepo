@@ -1,5 +1,6 @@
 'use client'
 import React, { type FC } from 'react'
+import Link from 'next/link'
 import styled from 'styled-components'
 // @twreporter
 import { P1, P2 } from '@twreporter/react-components/lib/text/paragraph'
@@ -9,12 +10,14 @@ import {
   colorOpacity,
 } from '@twreporter/core/lib/constants/color'
 
-const Container = styled.div`
+const Container = styled(Link)`
   display: flex;
   width: 100%;
   padding: 24px;
   flex-direction: column;
   gap: 16px;
+  text-decoration: none;
+  color: inherit;
   border-radius: 8px;
   border: 1px solid ${colorOpacity['black_0.1']};
   background: ${colorGrayscale.white};
@@ -67,10 +70,11 @@ type FollowingTopicCardProps = {
   type: TYPE
   title: string
   description: string
-  billCount: number
+  billCount?: number
   speechCount?: number
-  latestDataDate: string
+  latestDataDate?: string
   district?: string
+  href: string
 }
 export const FollowingTopicCard: FC<FollowingTopicCardProps> & {
   TopicType: typeof TOPIC_TYPE
@@ -84,12 +88,14 @@ export const FollowingTopicCard: FC<FollowingTopicCardProps> & {
   speechCount,
   latestDataDate,
   district = '',
+  href,
 }) => {
   const cardTopicTypeText =
     topicType === TOPIC_TYPE.COMBO ? '人物 ✕ 議題' : '議題'
   const cardTypeText = type === TYPE.LEGISLATIVE ? '立法院' : `${district}議會`
+  const hasCount = speechCount !== undefined || billCount !== undefined
   return (
-    <Container>
+    <Container href={href}>
       <Content>
         <CardType>
           <P2
@@ -100,12 +106,16 @@ export const FollowingTopicCard: FC<FollowingTopicCardProps> & {
         <CardTitle text={title} />
         <CardDescription>
           <P1 text={description} />
-          <P1
-            text={`共 ${speechCount ?? 0} 筆發言、${billCount ?? 0} 筆議案`}
-          />
+          {hasCount ? (
+            <P1
+              text={`共 ${speechCount ?? 0} 筆發言、${billCount ?? 0} 筆議案`}
+            />
+          ) : null}
         </CardDescription>
       </Content>
-      <LatestDataDate text={`最新資料：${latestDataDate}`} />
+      {latestDataDate ? (
+        <LatestDataDate text={`最新資料：${latestDataDate}`} />
+      ) : null}
     </Container>
   )
 }

@@ -1,5 +1,6 @@
 'use client'
 import React, { useMemo, type FC } from 'react'
+import { useSearchParams } from 'next/navigation'
 // @twreporter
 import { TabletAndBelow } from '@twreporter/react-components/lib/rwd'
 import { CITY_LABEL } from '@twreporter/congress-dashboard-shared/lib/constants/city'
@@ -25,6 +26,8 @@ import type { CouncilMeeting } from '@/types/council-meeting'
 import type { CouncilorWithWorkCounts } from '@/types/councilor'
 // custom hooks
 import useTopicData from '@/components/council-topic/hook/use-topic-data'
+// constants
+import { SelectedQuery } from '@/constants/following'
 
 type TopicPageProps = {
   topicData: CouncilTopicFromRes
@@ -41,6 +44,7 @@ const CouncilTopicPage: FC<TopicPageProps> = ({
     useTopicData(topicData, councilorsData)
 
   const pageTitle = `#${topic.title} 的相關發言與議案`
+  const initialCouncilorSlug = useSearchParams().get(SelectedQuery.Councilor)
 
   const councilMeetingText = useMemo(
     () => `${CITY_LABEL[councilMeeting.city]}議會 | 第${councilMeeting.term}屆`,
@@ -49,14 +53,29 @@ const CouncilTopicPage: FC<TopicPageProps> = ({
 
   return (
     <>
-      <ContentPageLayout title={pageTitle} subtitle={councilMeetingText}>
+      <ContentPageLayout
+        title={pageTitle}
+        subtitle={councilMeetingText}
+        followTarget={{
+          kind: 'combo',
+          title: topic.title,
+          combo: 'councilTopic',
+          params: {
+            councilTopicSlug: topic.slug,
+            city: councilMeeting.city,
+            meetingTerm: councilMeeting.term,
+          },
+        }}
+      >
         <DesktopList>
           <TopicListContainer>
             <TopicList
               districtSlug={councilMeeting.city}
               councilMeetingId={Number(councilMeeting.id)}
+              councilMeetingTerm={councilMeeting.term}
               councilors={councilors}
               topic={topic}
+              initialCouncilorSlug={initialCouncilorSlug}
             />
           </TopicListContainer>
         </DesktopList>
@@ -92,8 +111,10 @@ const CouncilTopicPage: FC<TopicPageProps> = ({
             <TopicList
               districtSlug={councilMeeting.city}
               councilMeetingId={Number(councilMeeting.id)}
+              councilMeetingTerm={councilMeeting.term}
               councilors={councilors}
               topic={topic}
+              initialCouncilorSlug={initialCouncilorSlug}
             />
           </TopicListContainer>
           <Spacing $height={8} />

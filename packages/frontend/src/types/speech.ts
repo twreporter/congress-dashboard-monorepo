@@ -7,6 +7,7 @@ type SpeechBaseData = {
 }
 
 export type SpeechFromRes = SpeechBaseData & {
+  id: string
   summary?: string
   legislativeYuanMember: {
     legislator: {

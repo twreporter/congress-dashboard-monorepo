@@ -6,8 +6,10 @@ import mq from '@twreporter/core/lib/utils/media-query'
 // components
 import { FollowingArticleCard } from '@/components/following/following-article-card'
 import { SectionPagination } from '@/components/following/section-pagination'
-// mock data
-import { MOCK_BILL_LIST } from '@/components/following/mock-data'
+import { EmptyState } from '@/components/following/empty-state'
+import { SectionLoading } from '@/components/following/section/loading'
+// hooks
+import { useFollowingPage } from '@/components/following/hook/use-following'
 
 const Container = styled.div`
   display: flex;
@@ -39,26 +41,36 @@ const CardWrapper = styled.div`
 `
 
 export const FollowingBillSection: FC = () => {
-  const billList = MOCK_BILL_LIST.slice(0, 10)
+  const {
+    items: billList,
+    isLoading,
+    currentPage,
+    totalPages,
+    handleClickPrev,
+    handleClickNext,
+  } = useFollowingPage('bill')
+  if (isLoading) return <SectionLoading />
   return (
     <Container>
-      <CardSection>
-        <CardWrapper>
-          {billList.map((bill, index) => (
-            <FollowingArticleCard
-              key={index}
-              {...bill}
-              type={FollowingArticleCard.Type.BILL}
-            />
-          ))}
-        </CardWrapper>
-      </CardSection>
-      <SectionPagination
-        currentPage={1}
-        totalPages={10}
-        handleClickPrev={() => {}}
-        handleClickNext={() => {}}
-      />
+      {billList.length === 0 ? (
+        <EmptyState emptyType="議案" />
+      ) : (
+        <>
+          <CardSection>
+            <CardWrapper>
+              {billList.map((bill) => (
+                <FollowingArticleCard key={bill.id} {...bill} />
+              ))}
+            </CardWrapper>
+          </CardSection>
+          <SectionPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            handleClickPrev={handleClickPrev}
+            handleClickNext={handleClickNext}
+          />
+        </>
+      )}
     </Container>
   )
 }

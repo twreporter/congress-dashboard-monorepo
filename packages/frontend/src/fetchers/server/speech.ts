@@ -18,6 +18,7 @@ export const fetchSpeech = async ({
   const query = `
     query Speech($where: SpeechWhereUniqueInput!) {
       speech(where: $where) {
+        id
         slug
         date
         title

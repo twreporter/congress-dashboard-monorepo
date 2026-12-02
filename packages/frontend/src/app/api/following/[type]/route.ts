@@ -31,7 +31,16 @@ export async function GET(request: NextRequest, { params }: Context) {
     const pagination = parsePagination(request.nextUrl.searchParams)
     if ('error' in pagination) return errorResponse(400, pagination.error)
 
-    const following = await listFollowing(followingType, userId, pagination)
+    // Supplying targetId turns this into an "is it followed?" lookup.
+    const targetId = request.nextUrl.searchParams.get('targetId') ?? undefined
+    if (targetId !== undefined && !validId(targetId)) {
+      return errorResponse(400, 'Invalid targetId')
+    }
+
+    const following = await listFollowing(followingType, userId, {
+      ...pagination,
+      targetId,
+    })
     return NextResponse.json(
       { status: 'success', data: following },
       {

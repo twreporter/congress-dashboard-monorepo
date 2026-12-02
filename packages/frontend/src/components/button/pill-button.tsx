@@ -49,6 +49,14 @@ export type CustomPillButtonProps = {
   disabled?: boolean
   isLoading?: boolean
   onClick?: () => void
+  className?: string
+  // The underlying element is a div, so button semantics are opt-in.
+  role?: React.AriaRole
+  tabIndex?: number
+  onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>
+  'aria-label'?: string
+  'aria-pressed'?: boolean
+  'aria-disabled'?: boolean
 }
 const CustomPillButton: React.FC<CustomPillButtonProps> = ({
   text = '',
@@ -57,9 +65,23 @@ const CustomPillButton: React.FC<CustomPillButtonProps> = ({
   disabled = false,
   isLoading = false,
   onClick = () => {},
+  className,
+  role,
+  tabIndex,
+  onKeyDown,
+  'aria-label': ariaLabel,
+  'aria-pressed': ariaPressed,
+  'aria-disabled': ariaDisabled,
 }) => {
   return (
     <GrayPillButton
+      className={className}
+      role={role}
+      tabIndex={tabIndex}
+      onKeyDown={onKeyDown}
+      aria-label={ariaLabel}
+      aria-pressed={ariaPressed}
+      aria-disabled={ariaDisabled}
       onClick={onClick}
       $disabled={disabled}
       $isLoading={isLoading}

@@ -1,5 +1,5 @@
 'use client'
-import React, { type FC, useState } from 'react'
+import React, { type FC } from 'react'
 import styled from 'styled-components'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
@@ -7,14 +7,12 @@ import mq from '@twreporter/core/lib/utils/media-query'
 import { FollowingTopicCard } from '@/components/following/following-topic-card'
 import { SectionFilter } from '@/components/following/section-filter'
 import { SectionPagination } from '@/components/following/section-pagination'
+import { EmptyState } from '@/components/following/empty-state'
+import { SectionLoading } from '@/components/following/section/loading'
 // constants
-import {
-  DEFAULT_FOLLOWING_SCOPE,
-  matchesScope,
-  type FollowingScope,
-} from '@/components/following/constants'
-// mock data
-import { MOCK_TOPIC_LIST } from '@/components/following/mock-data'
+import { FOLLOWING_SCOPE } from '@/components/following/constants'
+// hooks
+import { useFollowingPage } from '@/components/following/hook/use-following'
 
 const Container = styled.div`
   display: flex;
@@ -46,35 +44,53 @@ const CardWrapper = styled.div`
 `
 
 export const FollowingTopicSection: FC = () => {
-  const [scope, setScope] = useState<FollowingScope>(DEFAULT_FOLLOWING_SCOPE)
-  const topicList = MOCK_TOPIC_LIST.filter((topic) =>
-    matchesScope(scope, topic.scope)
-  ).slice(0, 10)
+  const {
+    items: topicList,
+    isLoading,
+    scope,
+    onScopeChange,
+    currentPage,
+    totalPages,
+    handleClickPrev,
+    handleClickNext,
+  } = useFollowingPage('topic')
+  if (isLoading) return <SectionLoading />
   return (
     <Container>
       <CardSection>
-        <CardWrapper>
-          {topicList.map((topic, index) => (
-            <FollowingTopicCard
-              key={index}
-              {...topic}
-              topicType={FollowingTopicCard.TopicType.TOPIC}
-              type={
-                topic.scope === 'local'
-                  ? FollowingTopicCard.Type.LOCAL
-                  : FollowingTopicCard.Type.LEGISLATIVE
-              }
+        {topicList.length === 0 ? (
+          <>
+            {scope !== FOLLOWING_SCOPE.ALL ? (
+              <SectionFilter activeKey={scope} onChange={onScopeChange} />
+            ) : null}
+            <EmptyState emptyType="議題" />
+          </>
+        ) : (
+          <>
+            <CardWrapper>
+              {topicList.map((topic) => (
+                <FollowingTopicCard
+                  key={topic.id}
+                  {...topic}
+                  topicType={FollowingTopicCard.TopicType.TOPIC}
+                  type={
+                    topic.scope === 'local'
+                      ? FollowingTopicCard.Type.LOCAL
+                      : FollowingTopicCard.Type.LEGISLATIVE
+                  }
+                />
+              ))}
+            </CardWrapper>
+            <SectionFilter activeKey={scope} onChange={onScopeChange} />
+            <SectionPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              handleClickPrev={handleClickPrev}
+              handleClickNext={handleClickNext}
             />
-          ))}
-        </CardWrapper>
-        <SectionFilter activeKey={scope} onChange={setScope} />
+          </>
+        )}
       </CardSection>
-      <SectionPagination
-        currentPage={1}
-        totalPages={10}
-        handleClickPrev={() => {}}
-        handleClickNext={() => {}}
-      />
     </Container>
   )
 }
