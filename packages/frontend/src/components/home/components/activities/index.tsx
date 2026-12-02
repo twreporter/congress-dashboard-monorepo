@@ -195,6 +195,8 @@ const Activities: FC = () => {
                     {...person}
                     type={type}
                     size={FollowingPeopleCard.Size.S}
+                    // TODO: replace with actual link to the person's profile page
+                    href="/"
                   />
                 </TabletAndBelow>
                 <DesktopAndAbove>
@@ -202,6 +204,8 @@ const Activities: FC = () => {
                     {...person}
                     type={type}
                     size={FollowingPeopleCard.Size.L}
+                    // TODO: replace with actual link to the person's profile page
+                    href="/"
                   />
                 </DesktopAndAbove>
               </SwiperSlide>
