@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.14](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.13...@twreporter/congress-dashboard-frontend@1.15.0-beta.14) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** address comment ([ba70563](https://github.com/twreporter/congress-dashboard-monorepo/commit/ba70563448b4d396de6e4c70bfb7f0d99e9b157a))
+- **frontend:** address comment ([2df1e45](https://github.com/twreporter/congress-dashboard-monorepo/commit/2df1e45442e03f6ff0eebb4c6b447f1639944aae))
+
+### Features
+
+- **frontend:** click to following target ([140ede0](https://github.com/twreporter/congress-dashboard-monorepo/commit/140ede08d01ee5a2f948b68b39a38849d5e481b1))
+- **frontend:** empty state for following ([1024c02](https://github.com/twreporter/congress-dashboard-monorepo/commit/1024c023668ac2c6cd4f8f79ec7fea4fc435b7b1))
+- **frontend:** follow combo ([aba90e7](https://github.com/twreporter/congress-dashboard-monorepo/commit/aba90e751eb60a91418b43a0b35fd414edebfafb))
+- **frontend:** following page api ([fae1bca](https://github.com/twreporter/congress-dashboard-monorepo/commit/fae1bcab97bd578b316f5a545bc272c887316f66))
+- **frontend:** following people api ([f3a77f2](https://github.com/twreporter/congress-dashboard-monorepo/commit/f3a77f25bed7794ff1f61644232f8c10d477971a))
+
 # [1.15.0-beta.13](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.12...@twreporter/congress-dashboard-frontend@1.15.0-beta.13) (2026-12-01)
 
 ### Bug Fixes
