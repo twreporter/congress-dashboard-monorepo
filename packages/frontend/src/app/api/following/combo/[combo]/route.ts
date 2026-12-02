@@ -15,6 +15,7 @@ import {
   type Combo,
 } from '../../_combo'
 import {
+  isSameOrigin,
   parsePagination,
   parseSessionTerms,
   resolveSessionScope,
@@ -76,7 +77,7 @@ export async function GET(request: NextRequest, { params }: Context) {
 export async function POST(request: NextRequest, { params }: Context) {
   const combo = getCombo((await params).combo)
   if (!combo) return fail(400, 'Invalid following combination')
-  if (request.headers.get('origin') !== request.nextUrl.origin) {
+  if (!isSameOrigin(request)) {
     return fail(403, 'Invalid origin')
   }
 
@@ -161,7 +162,7 @@ export async function POST(request: NextRequest, { params }: Context) {
 export async function DELETE(request: NextRequest, { params }: Context) {
   const combo = getCombo((await params).combo)
   if (!combo) return fail(400, 'Invalid following combination')
-  if (request.headers.get('origin') !== request.nextUrl.origin) {
+  if (!isSameOrigin(request)) {
     return fail(403, 'Invalid origin')
   }
 

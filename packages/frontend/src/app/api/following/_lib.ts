@@ -169,6 +169,23 @@ export function parsePagination(
   return { take: Number(take), skip: Number(skip) }
 }
 
+// `request.nextUrl.origin` is built from the server's own bind address
+// (e.g. http://0.0.0.0:8080 in the standalone build) rather than the public
+// host, so compare the Origin header with the host the browser requested.
+export function isSameOrigin(request: NextRequest) {
+  const origin = request.headers.get('origin')
+  if (!origin) return false
+  const host =
+    request.headers.get('x-forwarded-host')?.split(',')[0].trim() ||
+    request.headers.get('host')
+  if (!host) return false
+  try {
+    return new URL(origin).host === host
+  } catch {
+    return false
+  }
+}
+
 export function validId(value: unknown): value is string {
   return (
     typeof value === 'string' &&
