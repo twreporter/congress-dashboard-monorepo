@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.17](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.16...@twreporter/congress-dashboard-frontend@1.15.0-beta.17) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** use staging go api for dev ([f16d481](https://github.com/twreporter/congress-dashboard-monorepo/commit/f16d481ecabf8468fe1f2b2828f623fd05273713))
+
 # [1.15.0-beta.16](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.15...@twreporter/congress-dashboard-frontend@1.15.0-beta.16) (2026-12-02)
 
 ### Bug Fixes
