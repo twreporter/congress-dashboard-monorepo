@@ -156,12 +156,19 @@ const EmptyStateLink = styled(Link)`
   text-decoration: underline;
 `
 
+const PEOPLE_PREVIEW_SIZE = 4
+const ARTICLE_PREVIEW_SIZE = 3
+
 export const FollowingAllSection = () => {
   const router = useRouter()
   const combo = useFollowingSection('combo', { pageSize: 2 })
   const topic = useFollowingSection('topic', { pageSize: 2 })
-  const people = useFollowingSection('people', { pageSize: 4 })
-  const article = useFollowingSection('article', { pageSize: 3 })
+  const people = useFollowingSection('people', {
+    pageSize: PEOPLE_PREVIEW_SIZE,
+  })
+  const article = useFollowingSection('article', {
+    pageSize: ARTICLE_PREVIEW_SIZE,
+  })
 
   const goToTab = useCallback(
     (key: string) => {
@@ -247,7 +254,7 @@ export const FollowingAllSection = () => {
             </>
           )}
         </FollowingPeopleCardWrapper>
-        {PEOPLE_LIST.length !== 0 && (
+        {PEOPLE_LIST.length >= PEOPLE_PREVIEW_SIZE && (
           <MoreButtonContainer>
             <MoreButton
               text="查看全部"
@@ -288,22 +295,24 @@ export const FollowingAllSection = () => {
                   )
                 )}
               </FollowingArticleCardWrapper>
-              <MoreButtonContainer>
-                <MoreButton
-                  text="查看全部發言"
-                  type={PillButton.Type.SECONDARY}
-                  size={PillButton.Size.L}
-                  style={PillButton.Style.DARK}
-                  onClick={() => goToTab(FOLLOWING_TAB.SPEECH)}
-                />
-                <MoreButton
-                  text="查看全部議案"
-                  type={PillButton.Type.SECONDARY}
-                  size={PillButton.Size.L}
-                  style={PillButton.Style.DARK}
-                  onClick={() => goToTab(FOLLOWING_TAB.BILL)}
-                />
-              </MoreButtonContainer>
+              {ARTICLE_LIST.length >= ARTICLE_PREVIEW_SIZE && (
+                <MoreButtonContainer>
+                  <MoreButton
+                    text="查看全部發言"
+                    type={PillButton.Type.SECONDARY}
+                    size={PillButton.Size.L}
+                    style={PillButton.Style.DARK}
+                    onClick={() => goToTab(FOLLOWING_TAB.SPEECH)}
+                  />
+                  <MoreButton
+                    text="查看全部議案"
+                    type={PillButton.Type.SECONDARY}
+                    size={PillButton.Size.L}
+                    style={PillButton.Style.DARK}
+                    onClick={() => goToTab(FOLLOWING_TAB.BILL)}
+                  />
+                </MoreButtonContainer>
+              )}
             </>
           )}
         </FollowingArticleSection>

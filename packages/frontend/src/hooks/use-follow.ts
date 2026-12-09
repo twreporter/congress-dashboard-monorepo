@@ -138,7 +138,11 @@ export const useFollow = (target: FollowTarget) => {
         throw new Error(`Failed to update following (${res.status})`)
       }
       await mutate(!isFollowing, { revalidate: false })
-      if (!isFollowing) toastr({ text: `已追蹤「${target.title}」` })
+      toastr({
+        text: isFollowing
+          ? `已取消追蹤「${target.title}」`
+          : `已追蹤「${target.title}」`,
+      })
       // The following page lists the same records.
       await mutateGlobal((key) => Array.isArray(key) && key[0] === 'following')
     } catch (error) {

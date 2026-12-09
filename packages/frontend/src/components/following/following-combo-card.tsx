@@ -62,9 +62,20 @@ const CardTitle = styled(H4)`
   font-family: ${notoSerif.style.fontFamily} !important;
 `
 
+const CardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 341px;
+  ${mq.desktopAndAbove`
+    min-height: 295px;
+  `}
+`
+
 const SectionList = styled.div`
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid ${colorGrayscale.gray200};
@@ -101,7 +112,7 @@ const ButtonContainer = styled.div`
 
 const EmptyState = styled.div`
   width: 100%;
-  height: 341px;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -158,7 +169,7 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
       <LeftBorder />
       <CardTitle text={title} type={H4.Type.ARTICLE} />
       {followingInfos.length ? (
-        <>
+        <CardBody>
           <SectionList>
             {followingInfos.map((info, index) => (
               <Section key={info.id ?? index} href={info.href}>
@@ -199,20 +210,22 @@ export const FollowingComboCard: FC<FollowingComboCardProps> & {
               onClick={() => router.push(getFollowingTabPath(tabKey))}
             />
           </ButtonContainer>
-        </>
+        </CardBody>
       ) : (
-        <EmptyState>
-          <EmptyStateText
-            text={`你還沒有追蹤任何「${
-              type === TYPE.COMBO ? '人物 ✕ 議題' : '議題'
-            }」`}
-          />
-          <EmptyStateLinkContainer>
-            <EmptyStateText text="前往" />
-            <EmptyStateLink href="/">首頁</EmptyStateLink>
-            <EmptyStateText text="探索更多內容" />
-          </EmptyStateLinkContainer>
-        </EmptyState>
+        <CardBody>
+          <EmptyState>
+            <EmptyStateText
+              text={`你還沒有追蹤任何「${
+                type === TYPE.COMBO ? '人物 ✕ 議題' : '議題'
+              }」`}
+            />
+            <EmptyStateLinkContainer>
+              <EmptyStateText text="前往" />
+              <EmptyStateLink href="/">首頁</EmptyStateLink>
+              <EmptyStateText text="探索更多內容" />
+            </EmptyStateLinkContainer>
+          </EmptyState>
+        </CardBody>
       )}
     </Container>
   )
