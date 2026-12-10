@@ -57,6 +57,7 @@ export type CustomPillButtonProps = {
   'aria-label'?: string
   'aria-pressed'?: boolean
   'aria-disabled'?: boolean
+  size?: PillButton.Size
 }
 const CustomPillButton: React.FC<CustomPillButtonProps> = ({
   text = '',
@@ -69,6 +70,7 @@ const CustomPillButton: React.FC<CustomPillButtonProps> = ({
   role,
   tabIndex,
   onKeyDown,
+  size = PillButton.Size.L,
   'aria-label': ariaLabel,
   'aria-pressed': ariaPressed,
   'aria-disabled': ariaDisabled,
@@ -90,7 +92,7 @@ const CustomPillButton: React.FC<CustomPillButtonProps> = ({
       text={text}
       leftIconComponent={leftIconComponent}
       rightIconComponent={rightIconComponent}
-      size={PillButton.Size.L}
+      size={size}
       type={PillButton.Type.SECONDARY}
       style={PillButton.Style.DARK}
     />

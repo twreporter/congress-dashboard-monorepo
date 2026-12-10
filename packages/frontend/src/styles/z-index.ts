@@ -10,4 +10,5 @@ export enum ZIndex {
   FilterModal = 1200,
   SideBar = 3000,
   Feedback = 5000,
+  SnackBar = 6000,
 }
