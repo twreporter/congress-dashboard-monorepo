@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.20](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.19...@twreporter/congress-dashboard-frontend@1.15.0-beta.20) (2026-12-10)
+
+### Bug Fixes
+
+- **frontend:** enhance following features and UI components ([0b82d81](https://github.com/twreporter/congress-dashboard-monorepo/commit/0b82d81473a64bba3f099e37efbe6b5ae0216624))
+
 # [1.15.0-beta.19](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.18...@twreporter/congress-dashboard-frontend@1.15.0-beta.19) (2026-12-02)
 
 ### Bug Fixes
