@@ -67,7 +67,7 @@ const ListSection = styled.div`
 `
 
 type CongressCardProps = {
-  latestTerm: number
+  latestTerm?: number
 }
 const CongressCard: FC<CongressCardProps> = ({ latestTerm }) => {
   return (
@@ -77,9 +77,9 @@ const CongressCard: FC<CongressCardProps> = ({ latestTerm }) => {
           <Icon>
             <CongressIcon />
           </Icon>
-          <Title text="地方議會" />
+          <Title text="立法院" />
         </IconAndTitle>
-        <Term text={`第 ${latestTerm} 屆`} />
+        {latestTerm ? <Term text={`第 ${latestTerm} 屆`} /> : null}
       </HeaderSection>
       <ListSection>
         <InternalLink

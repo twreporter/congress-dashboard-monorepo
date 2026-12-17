@@ -16,8 +16,8 @@ import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
 // components
 import { FollowingPeopleCard } from '@/components/following/following-people-card'
-// mock data
-import { MOCK_PEOPLE_LIST } from '@/components/following/mock-data'
+// types
+import type { HomePeople } from '@/types/home'
 
 // keep in sync with the padding / width of `Content` in `@/components/home`
 const CONTENT_MAX_WIDTH = 928
@@ -103,7 +103,11 @@ const ListContainer = styled.div`
   `}
 `
 
-const Activities: FC = () => {
+type ActivitiesProps = {
+  people: HomePeople[]
+}
+
+const Activities: FC<ActivitiesProps> = ({ people }) => {
   const swiperRef = useRef<SwiperClass | null>(null)
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -183,20 +187,18 @@ const Activities: FC = () => {
           onTouchStart={pauseAutoplay}
           onTouchEnd={resumeAutoplayLater}
         >
-          {MOCK_PEOPLE_LIST.map((person) => {
+          {people.map((person) => {
             const type =
               person.type === 'councilor'
                 ? FollowingPeopleCard.Type.COUNCILOR
                 : FollowingPeopleCard.Type.LEGISLATOR
             return (
-              <SwiperSlide key={person.name}>
+              <SwiperSlide key={person.id}>
                 <TabletAndBelow>
                   <FollowingPeopleCard
                     {...person}
                     type={type}
                     size={FollowingPeopleCard.Size.S}
-                    // TODO: replace with actual link to the person's profile page
-                    href="/"
                   />
                 </TabletAndBelow>
                 <DesktopAndAbove>
@@ -204,8 +206,6 @@ const Activities: FC = () => {
                     {...person}
                     type={type}
                     size={FollowingPeopleCard.Size.L}
-                    // TODO: replace with actual link to the person's profile page
-                    href="/"
                   />
                 </DesktopAndAbove>
               </SwiperSlide>

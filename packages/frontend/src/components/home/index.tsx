@@ -11,6 +11,11 @@ import Activities from '@/components/home/components/activities'
 import UnitEntrance from '@/components/home/components/unit-entrance'
 // type
 import type { EditorSelect } from '@/types/editor-pick'
+import type {
+  HomePeople,
+  HomeRecentFocus,
+  HomeUnitEntrance,
+} from '@/types/home'
 
 const Container = styled.div`
   display: flex;
@@ -48,16 +53,30 @@ const Content = styled.div`
 
 type HomeProps = {
   selecteds?: EditorSelect[]
+  recentFocus: HomeRecentFocus
+  people: HomePeople[]
+  unitEntrance: HomeUnitEntrance
 }
 
-export const Home: FC<HomeProps> = ({ selecteds }) => {
+export const Home: FC<HomeProps> = ({
+  selecteds,
+  recentFocus,
+  people,
+  unitEntrance,
+}) => {
   return (
     <Container>
       <StyledOpen selecteds={selecteds} />
       <Content>
-        <RecentFocus />
-        <Activities />
-        <UnitEntrance />
+        <RecentFocus
+          congressTopics={recentFocus.congress}
+          councilTopics={recentFocus.council}
+        />
+        <Activities people={people} />
+        <UnitEntrance
+          legislativeTerm={unitEntrance.legislativeTerm}
+          councils={unitEntrance.councils}
+        />
       </Content>
     </Container>
   )
