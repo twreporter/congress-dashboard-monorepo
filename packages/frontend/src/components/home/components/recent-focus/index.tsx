@@ -66,6 +66,10 @@ const RecentFocus: FC<RecentFocusProps> = ({
   congressTopics,
   councilTopics,
 }) => {
+  if (!congressTopics.length && !councilTopics.length) {
+    return null
+  }
+
   const topicData = congressTopics.map((topic) => ({
     title: topic.title,
     description: getCongressDescription(

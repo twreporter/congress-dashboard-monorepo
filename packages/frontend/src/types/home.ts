@@ -1,3 +1,5 @@
+import type { City } from '@twreporter/congress-dashboard-shared/lib/constants/city'
+import type { FollowingPeople } from '@/components/following/types'
 import type { CouncilDistrict } from '@/types/council'
 
 /* recent focus */
@@ -33,23 +35,11 @@ export type HomeRecentFocus = {
 }
 
 /* activities */
-export type HomePeople = {
-  id: string
-  type: 'legislator' | 'councilor'
-  avatar: string
-  party: string
-  name: string
-  description: string
-  latestDate?: string
-  // city label of the councilor, e.g. 台北市
-  destrict?: string
-  // page the card opens
-  href: string
-}
+export type HomePeople = Omit<FollowingPeople, 'createdAt'>
 
 /* unit entrance */
 export type HomeCouncilEntrance = {
-  city: string
+  city: City
   term: number
   link: string
   isExternal: boolean

@@ -77,7 +77,6 @@ const ListSection = styled.div`
 `
 
 type CouncilCardProps = {
-  councilCount: number
   councilData: {
     title: string
     description: string
@@ -85,7 +84,7 @@ type CouncilCardProps = {
     isExternal: boolean
   }[]
 }
-const CouncilCard: FC<CouncilCardProps> = ({ councilCount, councilData }) => {
+const CouncilCard: FC<CouncilCardProps> = ({ councilData }) => {
   const tooltipText =
     '各縣市議會資料開放程度不一，部分縣市資料整理中，目前僅提供原始資料來源。'
   return (
@@ -98,22 +97,22 @@ const CouncilCard: FC<CouncilCardProps> = ({ councilCount, councilData }) => {
           <Title text="地方議會" />
         </IconAndTitle>
         <CountAndInfo>
-          <CouncilCount text={`目前開放 ${councilCount} 個議會`} />
+          <CouncilCount text={`目前開放 ${councilData.length} 個議會`} />
           <Tooltip tooltip={tooltipText} />
         </CountAndInfo>
       </HeaderSection>
       <ListSection>
-        {councilData.map((council, index) =>
+        {councilData.map((council) =>
           council.isExternal ? (
             <ExternalLink
-              key={index}
+              key={council.link}
               href={council.link}
               title={council.title}
               description={council.description}
             />
           ) : (
             <InternalLink
-              key={index}
+              key={council.link}
               href={council.link}
               title={council.title}
               description={council.description}

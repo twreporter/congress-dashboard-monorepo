@@ -121,8 +121,8 @@ const CongressSection: FC<CongressSectionProps> = ({ topicData = [] }) => {
         />
       </TitleSection>
       <ListContainer>
-        {topicData.map((topic, index) => (
-          <List key={index} href={topic.href}>
+        {topicData.map((topic) => (
+          <List key={topic.href} href={topic.href}>
             <ListTitleAndDescription>
               <ListTitle text={topic.title} />
               <ListDescription text={topic.description} />

@@ -1,4 +1,5 @@
-import keystoneFetch from '@/app/api/_graphql/keystone'
+import { fetchHomeData } from '@/app/api/home/fetch'
+import { fetchLatestMeetings } from '@/app/api/home/latest-meetings'
 // @twreporter
 import { CITY_LABEL } from '@twreporter/congress-dashboard-shared/lib/constants/city'
 import { getDistrictLabel } from '@twreporter/congress-dashboard-shared/lib/constants/city-district'
@@ -13,7 +14,6 @@ import { getImageLink } from '@/fetchers/utils'
 import { formatAdministrativeDistrict } from '@/utils/councilor'
 // constants
 import { InternalRoutes } from '@/constants/routes'
-import { VALID_COUNCILS } from '@/constants/council'
 // type
 import type { HomePeople } from '@/types/home'
 import type { CouncilDistrict } from '@/types/council'
@@ -43,6 +43,7 @@ type LegislativeYuanMemberFromRes = {
   constituency?: string
   legislativeMeeting: { term: number }
   legislator: Person
+  speeches: { date?: string }[]
   party?: Image
 }
 
@@ -53,6 +54,7 @@ type CouncilMemberFromRes = {
   administrativeDistrict?: string[]
   councilMeeting: { term: number }
   councilor: Person
+  speech: { date?: string }[]
   party?: Image
 }
 
@@ -68,10 +70,10 @@ const formatDate = (date?: string) => {
 
 const segment = (value: string) => encodeURIComponent(value)
 
-const toLegislator = (
-  member: LegislativeYuanMemberFromRes,
-  latestDate?: string
-): HomePeople => ({
+const describeTerm = (term: number, district?: string) =>
+  [`第 ${term} 屆`, district].filter(Boolean).join('｜')
+
+const toLegislator = (member: LegislativeYuanMemberFromRes): HomePeople => ({
   id: `legislator-${member.id}`,
   type: 'legislator',
   href: `${InternalRoutes.Legislator}/${segment(
@@ -80,18 +82,16 @@ const toLegislator = (
   avatar: getImageLink(member.legislator),
   party: getImageLink(member.party ?? {}),
   name: member.legislator.name,
-  description: `第 ${member.legislativeMeeting.term} 屆｜${
+  description: describeTerm(
+    member.legislativeMeeting.term,
     member.type === LegislatorMemberType.Constituency
-      ? CONSTITUENCY_LABEL[member.constituency as Constituency] ?? ''
+      ? CONSTITUENCY_LABEL[member.constituency as Constituency]
       : LEGISLATOR_TYPE_LABEL[member.type]
-  }`,
-  latestDate: formatDate(latestDate),
+  ),
+  latestDate: formatDate(member.speeches?.[0]?.date),
 })
 
-const toCouncilor = (
-  member: CouncilMemberFromRes,
-  latestDate?: string
-): HomePeople => ({
+const toCouncilor = (member: CouncilMemberFromRes): HomePeople => ({
   id: `councilor-${member.id}`,
   type: 'councilor',
   href: `${InternalRoutes.Councilor(segment(member.city))}/${segment(
@@ -100,18 +100,18 @@ const toCouncilor = (
   avatar: getImageLink(member.councilor),
   party: getImageLink(member.party ?? {}),
   name: member.councilor.name,
-  description: `第 ${
-    member.councilMeeting.term
-  } 屆｜${formatAdministrativeDistrict({
-    city: member.city,
-    administrativeDistrict: (member.administrativeDistrict ?? [])
-      .map((district) => getDistrictLabel(member.city, district))
-      // Omit district codes that have no corresponding label.
-      .filter((label): label is string => Boolean(label)),
-    memberType: member.type,
-  })}`,
-  destrict: CITY_LABEL[member.city],
-  latestDate: formatDate(latestDate),
+  description: describeTerm(
+    member.councilMeeting.term,
+    formatAdministrativeDistrict({
+      city: member.city,
+      administrativeDistrict: (member.administrativeDistrict ?? [])
+        .map((district) => getDistrictLabel(member.city, district))
+        .filter((label): label is string => Boolean(label)),
+      memberType: member.type,
+    })
+  ),
+  district: CITY_LABEL[member.city],
+  latestDate: formatDate(member.speech?.[0]?.date),
 })
 
 type Candidate = {
@@ -135,47 +135,12 @@ const shuffle = <T>(list: T[]): T[] => {
   return result
 }
 
-const throwIfErrors = (errors?: { message: string }[]) => {
-  if (errors?.length) {
-    throw new Error(errors.map(({ message }) => message).join('; '))
-  }
-}
-
 /**
  * fetch the current members of the latest term, of the legislative yuan and of
  * every council, who have at least one speech
  */
 const fetchCandidates = async (): Promise<Candidate[]> => {
-  const meetingsQuery = `
-    query HomeLatestMeetings($where: CouncilMeetingWhereInput!) {
-      legislativeMeetings(orderBy: [{ term: desc }], take: 1) {
-        id
-      }
-      councilMeetings(where: $where) {
-        id
-        city
-        term
-      }
-    }
-  `
-  const meetings = await keystoneFetch<{
-    legislativeMeetings: { id: string }[]
-    councilMeetings: { id: string; city: string; term: number }[]
-  }>(
-    JSON.stringify({
-      query: meetingsQuery,
-      variables: { where: { city: { in: [...VALID_COUNCILS] } } },
-    }),
-    false
-  )
-  throwIfErrors(meetings.errors)
-  const latestCouncilMeetings = new Map<string, { id: string; term: number }>()
-  for (const meeting of meetings.data?.councilMeetings || []) {
-    const latest = latestCouncilMeetings.get(meeting.city)
-    if (!latest || meeting.term > latest.term) {
-      latestCouncilMeetings.set(meeting.city, meeting)
-    }
-  }
+  const { legislative, councils } = await fetchLatestMeetings()
 
   const candidatesQuery = `
     query HomeCandidates($legislatorWhere: LegislativeYuanMemberWhereInput!, $councilorWhere: CouncilMemberWhereInput!) {
@@ -192,27 +157,24 @@ const fetchCandidates = async (): Promise<Candidate[]> => {
   const variables = {
     legislatorWhere: {
       legislativeMeeting: {
-        id: {
-          in: (meetings.data?.legislativeMeetings || []).map(({ id }) => id),
-        },
+        id: { in: legislative ? [legislative.id] : [] },
       },
       isActive: { equals: true },
       speeches: { some: {} },
     },
     councilorWhere: {
       councilMeeting: {
-        id: { in: Array.from(latestCouncilMeetings.values(), ({ id }) => id) },
+        id: { in: Array.from(councils.values(), ({ id }) => id) },
       },
       isActive: { equals: true },
       speech: { some: {} },
     },
   }
   type MemberWithParty = { id: string; party?: { slug?: string } }
-  const data = await keystoneFetch<{
+  const data = await fetchHomeData<{
     legislativeYuanMembers: MemberWithParty[]
     councilMembers: MemberWithParty[]
-  }>(JSON.stringify({ query: candidatesQuery, variables }), false)
-  throwIfErrors(data.errors)
+  }>(candidatesQuery, variables)
 
   const toCandidates = (
     members: MemberWithParty[] | undefined,
@@ -224,8 +186,8 @@ const fetchCandidates = async (): Promise<Candidate[]> => {
       group: getPartyGroup(party?.slug),
     }))
   return [
-    ...toCandidates(data.data?.legislativeYuanMembers, 'legislator'),
-    ...toCandidates(data.data?.councilMembers, 'councilor'),
+    ...toCandidates(data.legislativeYuanMembers, 'legislator'),
+    ...toCandidates(data.councilMembers, 'councilor'),
   ]
 }
 
@@ -251,13 +213,13 @@ const fetchPeople = async (picked: Candidate[]): Promise<HomePeople[]> => {
     .filter(({ type }) => type === 'councilor')
     .map(({ id }) => id)
 
-  const declarations = ['$legislatorIds: [ID!]!', '$councilorIds: [ID!]!']
-  const selections = [
-    `
+  const query = `
+    query HomeActivityPeople($legislatorIds: [ID!]!, $councilorIds: [ID!]!) {
       legislativeYuanMembers(where: { id: { in: $legislatorIds } }) {
         id
         type
         constituency
+        speeches(orderBy: [{ date: desc }], take: 1) { date }
         legislativeMeeting { term }
         legislator { name slug ${imageFields} }
         party { ${imageFields} }
@@ -267,60 +229,21 @@ const fetchPeople = async (picked: Candidate[]): Promise<HomePeople[]> => {
         type
         city
         administrativeDistrict
+        speech(orderBy: [{ date: desc }], take: 1) { date }
         councilMeeting { term }
         councilor { name slug ${imageFields} }
         party { ${imageFields} }
-      }`,
-  ]
-  const variables: Record<string, unknown> = { legislatorIds, councilorIds }
-  legislatorIds.forEach((id, index) => {
-    declarations.push(`$legislatorWhere${index}: SpeechWhereInput!`)
-    selections.push(
-      `legislatorDate${index}: speeches(where: $legislatorWhere${index}, orderBy: [{ date: desc }], take: 1) { date }`
-    )
-    variables[`legislatorWhere${index}`] = {
-      legislativeYuanMember: { id: { equals: id } },
-    }
-  })
-  councilorIds.forEach((id, index) => {
-    declarations.push(`$councilorWhere${index}: CouncilSpeechWhereInput!`)
-    selections.push(
-      `councilorDate${index}: councilSpeeches(where: $councilorWhere${index}, orderBy: [{ date: desc }], take: 1) { date }`
-    )
-    variables[`councilorWhere${index}`] = {
-      councilMember: { some: { id: { equals: id } } },
-    }
-  })
-
-  const query = `
-    query HomeActivityPeople(${declarations.join(', ')}) {
-      ${selections.join('\n')}
+      }
     }
   `
-  const data = await keystoneFetch<
-    {
-      legislativeYuanMembers: LegislativeYuanMemberFromRes[]
-      councilMembers: CouncilMemberFromRes[]
-    } & Record<string, { date?: string }[]>
-  >(JSON.stringify({ query, variables }), false)
-  throwIfErrors(data.errors)
-
-  const latestDateOf = (key: string) => data.data?.[key]?.[0]?.date
-  const legislators = legislatorIds.flatMap((id, index) => {
-    const member = data.data?.legislativeYuanMembers?.find(
-      (item) => item.id === id
-    )
-    return member
-      ? [toLegislator(member, latestDateOf(`legislatorDate${index}`))]
-      : []
-  })
-  const councilors = councilorIds.flatMap((id, index) => {
-    const member = data.data?.councilMembers?.find((item) => item.id === id)
-    return member
-      ? [toCouncilor(member, latestDateOf(`councilorDate${index}`))]
-      : []
-  })
-  return [...legislators, ...councilors]
+  const { legislativeYuanMembers, councilMembers } = await fetchHomeData<{
+    legislativeYuanMembers: LegislativeYuanMemberFromRes[]
+    councilMembers: CouncilMemberFromRes[]
+  }>(query, { legislatorIds, councilorIds })
+  return [
+    ...(legislativeYuanMembers ?? []).map(toLegislator),
+    ...(councilMembers ?? []).map(toCouncilor),
+  ]
 }
 
 /**

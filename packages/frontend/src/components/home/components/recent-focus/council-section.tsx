@@ -98,8 +98,8 @@ const CouncilSection: FC<CouncilSectionProps> = ({ councilList = [] }) => {
         <Title text="六都議會近期焦點" />
       </TitleSection>
       <ListContainer>
-        {councilList.map((councilItem, index) => (
-          <List key={index} href={councilItem.href}>
+        {councilList.map((councilItem) => (
+          <List key={councilItem.href} href={councilItem.href}>
             <ListTitleAndDescription>
               <ListTitle text={councilItem.title} />
               <ListDescription text={councilItem.description} />

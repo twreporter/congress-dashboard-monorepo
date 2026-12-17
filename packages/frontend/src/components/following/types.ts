@@ -24,7 +24,7 @@ export type FollowingPeople = {
   name: string
   description: string
   createdAt: string
-  destrict?: string
+  district?: string
   latestDate?: string
   // Page the card opens.
   href: string

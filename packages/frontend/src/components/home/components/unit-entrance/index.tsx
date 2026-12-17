@@ -5,10 +5,7 @@ import styled from 'styled-components'
 import { colorGrayscale } from '@twreporter/core/lib/constants/color'
 import { H4 } from '@twreporter/react-components/lib/text/headline'
 import { P1 } from '@twreporter/react-components/lib/text/paragraph'
-import {
-  CITY_LABEL,
-  type City,
-} from '@twreporter/congress-dashboard-shared/lib/constants/city'
+import { CITY_LABEL } from '@twreporter/congress-dashboard-shared/lib/constants/city'
 // components
 import CongressCard from '@/components/home/components/unit-entrance/congress-card'
 import CouncilCard from '@/components/home/components/unit-entrance/council-card'
@@ -47,7 +44,7 @@ type UnitEntranceProps = {
 
 const UnitEntrance: FC<UnitEntranceProps> = ({ legislativeTerm, councils }) => {
   const councilData = councils.map(({ city, term, link, isExternal }) => ({
-    title: `${CITY_LABEL[city as City]}議會`,
+    title: `${CITY_LABEL[city]}議會`,
     description: `第 ${term} 屆`,
     link,
     isExternal,
@@ -60,10 +57,7 @@ const UnitEntrance: FC<UnitEntranceProps> = ({ legislativeTerm, councils }) => {
       </TitleAndDescription>
       <ListContainer>
         <CongressCard latestTerm={legislativeTerm} />
-        <CouncilCard
-          councilCount={councilData.length}
-          councilData={councilData}
-        />
+        <CouncilCard councilData={councilData} />
       </ListContainer>
     </Container>
   )

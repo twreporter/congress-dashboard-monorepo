@@ -6,21 +6,29 @@ import { redirect } from 'next/navigation'
 import fetchEditorSelecteds from '@/fetchers/server/editor-pick'
 import fetchRecentFocus from '@/app/api/home/recent-focus/query'
 import fetchActivities from '@/app/api/home/activities/query'
-import fetchUnitEntrance from '@/app/api/home/unit-entrance/query'
+import fetchUnitEntrance, {
+  externalCouncils,
+} from '@/app/api/home/unit-entrance/query'
+import logger from '@/utils/logger'
 // components
 import HomePage from '@/components/home'
 // constants
 import { InternalRoutes } from '@/constants/routes'
-// type
-import type { EditorSelect } from '@/types/editor-pick'
-import type {
-  HomePeople,
-  HomeRecentFocus,
-  HomeUnitEntrance,
-} from '@/types/home'
 
 // feature toggle (server runtime env), off unless explicitly set to 'true'
 const isNewHomePageEnabled = () => process.env.NEW_HOME_PAGE === 'true'
+
+async function safeFetch<T>(
+  fetcher: () => Promise<T>,
+  fallback: T
+): Promise<T> {
+  try {
+    return await fetcher()
+  } catch (err) {
+    logger.error({ errMsg: err }, `Homepage: ${fetcher.name} failed`)
+    return fallback
+  }
+}
 
 export default async function Home() {
   if (!isNewHomePageEnabled()) {
@@ -28,27 +36,20 @@ export default async function Home() {
     redirect(InternalRoutes.Congress)
   }
 
-  // a failed section should not break the whole page
-  const safeFetch = async <T,>(fetcher: () => Promise<T>, fallback: T) => {
-    try {
-      return await fetcher()
-    } catch (err) {
-      console.error(err)
-      return fallback
-    }
-  }
-
   const [selecteds, recentFocus, people, unitEntrance] = await Promise.all([
-    safeFetch<EditorSelect[]>(fetchEditorSelecteds, []),
-    safeFetch<HomeRecentFocus>(fetchRecentFocus, { congress: [], council: [] }),
-    safeFetch<HomePeople[]>(fetchActivities, []),
-    safeFetch<HomeUnitEntrance>(fetchUnitEntrance, { councils: [] }),
+    safeFetch(fetchEditorSelecteds, []),
+    safeFetch(fetchRecentFocus, {
+      data: { congress: [], council: [] },
+      partial: true,
+    }),
+    safeFetch(fetchActivities, []),
+    safeFetch(fetchUnitEntrance, { councils: externalCouncils }),
   ])
 
   return (
     <HomePage
       selecteds={selecteds}
-      recentFocus={recentFocus}
+      recentFocus={recentFocus.data}
       people={people}
       unitEntrance={unitEntrance}
     />

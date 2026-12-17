@@ -618,7 +618,7 @@ const toPeople = (
       memberType: member.type,
     })}`,
     createdAt,
-    destrict: cityLabel(member.city),
+    district: cityLabel(member.city),
     latestDate: formatDate(latestDate),
   }
 }

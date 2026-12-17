@@ -11,15 +11,18 @@ import { HttpStatus } from '@/app/api/_core/constants'
 
 export async function GET() {
   try {
-    const recentFocus = await fetchRecentFocus()
+    const { data, partial } = await fetchRecentFocus()
     return NextResponse.json(
-      responseHelper.success(recentFocus),
-      getCachedSuccessStatus()
+      responseHelper.success(data),
+      partial
+        ? { headers: { 'Cache-Control': 'no-store' } }
+        : getCachedSuccessStatus()
     )
   } catch (err) {
     logger.error({ errMsg: err }, 'failed to fetch home recent focus')
     return NextResponse.json(responseHelper.error(err as Error), {
       status: HttpStatus.INTERNAL_SERVER_ERROR,
+      headers: { 'Cache-Control': 'no-store' },
     })
   }
 }
