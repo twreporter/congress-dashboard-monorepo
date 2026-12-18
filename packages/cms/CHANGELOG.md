@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.10.0-beta.2](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.10.0-beta.1...@twreporter/congress-dashboard-cms@1.10.0-beta.2) (2026-12-18)
+
+### Features
+
+- **cms:** add recent congress and council topics queries and resolvers ([9a37bc4](https://github.com/twreporter/congress-dashboard-monorepo/commit/9a37bc41f93bdc89fcfa966db9660028bf2103f2))
+
 # [1.10.0-beta.1](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.13.0-rc.0...@twreporter/congress-dashboard-cms@1.10.0-beta.1) (2026-11-25)
 
 ### Bug Fixes

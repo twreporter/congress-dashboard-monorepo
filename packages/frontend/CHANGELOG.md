@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.21](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.20...@twreporter/congress-dashboard-frontend@1.15.0-beta.21) (2026-12-18)
+
+### Bug Fixes
+
+- **frontend:** remove unused mock data ([f61e460](https://github.com/twreporter/congress-dashboard-monorepo/commit/f61e4606ca78524c82e430c331db5cbef1bde5b1))
+
+### Features
+
+- **frontend:** add recent focus and unit entrance APIs, integrate into home page ([ba54609](https://github.com/twreporter/congress-dashboard-monorepo/commit/ba54609c2165b3d5f42a3811c0d3169b6b7946f4))
+- **frontend:** implement home data fetching and recent focus sections ([f3ddf73](https://github.com/twreporter/congress-dashboard-monorepo/commit/f3ddf735fd0611bd199f15afa7de7b19662e0144))
+
 # [1.15.0-beta.20](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.19...@twreporter/congress-dashboard-frontend@1.15.0-beta.20) (2026-12-10)
 
 ### Bug Fixes
