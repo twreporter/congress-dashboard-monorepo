@@ -1,5 +1,5 @@
 'use client'
-import React, { useCallback, useEffect, useRef, type FC } from 'react'
+import React, { useCallback, useEffect, useRef, useState, type FC } from 'react'
 import styled from 'styled-components'
 // @twreporter
 import { colorGrayscale } from '@twreporter/core/lib/constants/color'
@@ -16,8 +16,8 @@ import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
 // components
 import { FollowingPeopleCard } from '@/components/following/following-people-card'
-// mock data
-import { MOCK_PEOPLE_LIST } from '@/components/following/mock-data'
+// types
+import type { HomePeople } from '@/types/home'
 
 // keep in sync with the padding / width of `Content` in `@/components/home`
 const CONTENT_MAX_WIDTH = 928
@@ -103,7 +103,21 @@ const ListContainer = styled.div`
   `}
 `
 
-const Activities: FC = () => {
+type ActivitiesProps = {
+  people: HomePeople[]
+}
+
+const Activities: FC<ActivitiesProps> = ({ people }) => {
+  const [visibleCards, setVisibleCards] = useState(0)
+  const canLoop = visibleCards > 0 && people.length > visibleCards
+  const measureCards = useCallback((swiper: SwiperClass) => {
+    // The padded edges are visible too, but Swiper excludes them from its size.
+    const width = swiper.el.clientWidth
+    const cardWidth = swiper.slides[0]?.offsetWidth
+    setVisibleCards(
+      width && cardWidth ? Math.ceil(width / (cardWidth + SLIDE_GAP)) : 0
+    )
+  }, [])
   const swiperRef = useRef<SwiperClass | null>(null)
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -117,7 +131,7 @@ const Activities: FC = () => {
   const pauseAutoplay = useCallback(() => {
     clearResumeTimer()
     const swiper = swiperRef.current
-    if (!swiper || swiper.destroyed) {
+    if (!swiper || swiper.destroyed || !swiper.params.loop) {
       return
     }
     swiper.autoplay?.stop()
@@ -138,9 +152,16 @@ const Activities: FC = () => {
 
   const resumeAutoplayLater = useCallback(() => {
     clearResumeTimer()
+    const swiper = swiperRef.current
+    if (!swiper || swiper.destroyed || !swiper.params.loop) {
+      return
+    }
     resumeTimerRef.current = setTimeout(() => {
-      const swiper = swiperRef.current
-      if (!swiper || swiper.destroyed || swiper.autoplay?.running) {
+      if (
+        swiper.destroyed ||
+        swiper !== swiperRef.current ||
+        swiper.autoplay.running
+      ) {
         return
       }
       // the first slide after resuming only has part of the distance left,
@@ -156,7 +177,11 @@ const Activities: FC = () => {
     }, AUTOPLAY_RESUME_DELAY)
   }, [clearResumeTimer])
 
-  useEffect(() => clearResumeTimer, [clearResumeTimer])
+  useEffect(() => clearResumeTimer, [canLoop, clearResumeTimer])
+
+  if (!people.length) {
+    return null
+  }
 
   return (
     <Container>
@@ -169,34 +194,36 @@ const Activities: FC = () => {
         onMouseLeave={resumeAutoplayLater}
       >
         <Swiper
+          key={canLoop ? 'loop' : 'static'}
           modules={[Autoplay]}
           spaceBetween={SLIDE_GAP}
           slidesPerView={'auto'}
-          loop={true}
-          speed={SLIDE_DURATION}
-          autoplay={{
-            delay: 0,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: false,
+          loop={canLoop}
+          speed={canLoop ? SLIDE_DURATION : SNAP_DURATION}
+          autoplay={canLoop && { delay: 0, disableOnInteraction: false }}
+          onResize={measureCards}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper
+            measureCards(swiper)
+            if (swiper.el.matches(':hover')) {
+              pauseAutoplay()
+            }
           }}
-          onSwiper={(swiper) => (swiperRef.current = swiper)}
           onTouchStart={pauseAutoplay}
           onTouchEnd={resumeAutoplayLater}
         >
-          {MOCK_PEOPLE_LIST.map((person) => {
+          {people.map((person) => {
             const type =
               person.type === 'councilor'
                 ? FollowingPeopleCard.Type.COUNCILOR
                 : FollowingPeopleCard.Type.LEGISLATOR
             return (
-              <SwiperSlide key={person.name}>
+              <SwiperSlide key={person.href}>
                 <TabletAndBelow>
                   <FollowingPeopleCard
                     {...person}
                     type={type}
                     size={FollowingPeopleCard.Size.S}
-                    // TODO: replace with actual link to the person's profile page
-                    href="/"
                   />
                 </TabletAndBelow>
                 <DesktopAndAbove>
@@ -204,8 +231,6 @@ const Activities: FC = () => {
                     {...person}
                     type={type}
                     size={FollowingPeopleCard.Size.L}
-                    // TODO: replace with actual link to the person's profile page
-                    href="/"
                   />
                 </DesktopAndAbove>
               </SwiperSlide>

@@ -1,6 +1,7 @@
 'use client'
 import React, { type FC } from 'react'
 import styled from 'styled-components'
+import Link from 'next/link'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
 import {
@@ -47,7 +48,7 @@ const ListContainer = styled.div`
   flex-direction: column;
 `
 
-const List = styled.div`
+const List = styled(Link)`
   display: flex;
   flex-direction: row;
   padding: 16px 20px;
@@ -56,6 +57,7 @@ const List = styled.div`
   gap: 12px;
   border-radius: 4px;
   cursor: pointer;
+  text-decoration: none;
   &:hover {
     background: rgba(241, 241, 241, 0.5);
   }
@@ -85,6 +87,7 @@ type CouncilSectionProps = {
   councilList: Array<{
     title: string
     description: string
+    href: string
   }>
 }
 const CouncilSection: FC<CouncilSectionProps> = ({ councilList = [] }) => {
@@ -95,8 +98,8 @@ const CouncilSection: FC<CouncilSectionProps> = ({ councilList = [] }) => {
         <Title text="六都議會近期焦點" />
       </TitleSection>
       <ListContainer>
-        {councilList.map((councilItem, index) => (
-          <List key={index}>
+        {councilList.map((councilItem) => (
+          <List key={councilItem.href} href={councilItem.href}>
             <ListTitleAndDescription>
               <ListTitle text={councilItem.title} />
               <ListDescription text={councilItem.description} />

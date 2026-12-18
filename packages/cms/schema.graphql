@@ -2779,6 +2779,8 @@ type Query {
 
   """Get topics order by speech count desc"""
   topicsOrderBySpeechCount(meetingId: Int!, sessionIds: [Int] = [], partyIds: [Int] = [], take: Int = 10, skip: Int = 0): [TopicWithSpeechCountAndLegislators]
+  recentCongressTopics: [RecentCongressTopic!]!
+  recentCouncilTopics(cities: [String!]!): [RecentCouncilTopic!]!
 
   """
   Get latest-term featured topics and their top five councilors for a city
@@ -2974,6 +2976,29 @@ type TopicWithSpeechCountAndLegislators {
   speechCount: Int!
   legislatorCount: Int!
   legislators: [LegislatorForTopic]
+}
+
+type CongressChartPoint {
+  term: String!
+  count: Int!
+}
+
+type RecentCongressTopic {
+  slug: String!
+  title: String!
+  speechCount: Int!
+  legislatorCount: Int!
+  increase: Int!
+  chartData: [CongressChartPoint!]!
+}
+
+type RecentCouncilTopic {
+  city: String!
+  slug: String!
+  title: String!
+  speechCount: Int!
+  billCount: Int!
+  councilorCount: Int!
 }
 
 """Custom types for councilTopicsOrderByWork"""

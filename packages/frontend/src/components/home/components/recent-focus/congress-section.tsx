@@ -1,6 +1,7 @@
 'use client'
 import React, { type FC } from 'react'
 import styled from 'styled-components'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 // @twreporter
 import mq from '@twreporter/core/lib/utils/media-query'
@@ -61,7 +62,7 @@ const ListContainer = styled.div`
   flex-direction: column;
 `
 
-const List = styled.div`
+const List = styled(Link)`
   display: flex;
   flex-direction: row;
   padding: 16px 20px;
@@ -69,6 +70,7 @@ const List = styled.div`
   justify-content: space-between;
   gap: 12px;
   cursor: pointer;
+  text-decoration: none;
   &:hover {
     background: rgba(241, 241, 241, 0.5);
   }
@@ -97,6 +99,7 @@ type CongressSectionProps = {
     title: string
     description: string
     chartData: ChartData
+    href: string
   }>
 }
 const CongressSection: FC<CongressSectionProps> = ({ topicData = [] }) => {
@@ -118,8 +121,8 @@ const CongressSection: FC<CongressSectionProps> = ({ topicData = [] }) => {
         />
       </TitleSection>
       <ListContainer>
-        {topicData.map((topic, index) => (
-          <List key={index}>
+        {topicData.map((topic) => (
+          <List key={topic.href} href={topic.href}>
             <ListTitleAndDescription>
               <ListTitle text={topic.title} />
               <ListDescription text={topic.description} />

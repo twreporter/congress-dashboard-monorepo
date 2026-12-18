@@ -112,7 +112,7 @@ type FollowingPeopleCardProps = {
   name: string
   description: string
   latestDate?: string
-  destrict?: string
+  district?: string
   href: string
 }
 export const FollowingPeopleCard: FC<FollowingPeopleCardProps> & {
@@ -126,21 +126,25 @@ export const FollowingPeopleCard: FC<FollowingPeopleCardProps> & {
   name,
   description,
   latestDate,
-  destrict = '',
+  district = '',
   href,
 }) => {
-  const titleText = type === TYPE.LEGISLATOR ? '立委' : `議員 | ${destrict}議會`
+  const titleText = type === TYPE.LEGISLATOR ? '立委' : `議員 | ${district}議會`
   return (
     <Container href={href}>
       <AvatarContainer>
-        <Avatar
-          src={avatar}
-          alt={`${name}的大頭照`}
-          $size={size}
-          $cardType={type}
-        />
+        {avatar ? (
+          <Avatar
+            src={avatar}
+            alt={`${name}的大頭照`}
+            $size={size}
+            $cardType={type}
+          />
+        ) : (
+          <Avatar as="div" $size={size} />
+        )}
         <Mask $size={size} />
-        <Party avatar={party} size={TagSize.L} />
+        {party && <Party avatar={party} size={TagSize.L} />}
       </AvatarContainer>
       <ContentContainer>
         <TitleAndName>
