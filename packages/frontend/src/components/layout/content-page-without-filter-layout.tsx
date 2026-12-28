@@ -4,11 +4,14 @@ import styled from 'styled-components'
 // @twreporter
 import { colorGrayscale } from '@twreporter/core/lib/constants/color'
 import mq from '@twreporter/core/lib/utils/media-query'
-import { H1, H5 } from '@twreporter/react-components/lib/text/headline'
+import { H5 } from '@twreporter/react-components/lib/text/headline'
 import { P1 } from '@twreporter/react-components/lib/text/paragraph'
 import { TabletAndAbove } from '@twreporter/react-components/lib/rwd'
 // components
 import { Gap } from '@/components/skeleton'
+import PageTitleWithFollow from '@/components/layout/page-title-with-follow'
+// hooks
+import type { FollowTarget } from '@/hooks/use-follow'
 // utils
 import { notoSerif } from '@/utils/font'
 // context
@@ -68,11 +71,6 @@ const LeadingContainer = styled.div`
     gap: 20px;
     align-items: flex-start;
   `}
-`
-
-const PageTitle = styled(H1)`
-  color: ${colorGrayscale.gray900};
-  font-family: ${notoSerif.style.fontFamily} !important;
 `
 
 const FunctionBarWrapper = styled.div<{
@@ -152,12 +150,14 @@ type ContentPageLayoutProps = {
   title: string
   subtitle: string
   children: ReactNode
+  followTarget?: FollowTarget
 }
 
 const ContentPageLayout: React.FC<ContentPageLayoutProps> = ({
   title,
   subtitle,
   children,
+  followTarget,
 }) => {
   const { setTabElement, isHeaderHidden } = useScrollContext()
   const leadingRef = useRef<HTMLDivElement>(null)
@@ -200,7 +200,7 @@ const ContentPageLayout: React.FC<ContentPageLayoutProps> = ({
       </FunctionBarWrapper>
       <Container>
         <LeadingContainer ref={leadingRef}>
-          <PageTitle text={title} />
+          <PageTitleWithFollow title={title} followTarget={followTarget} />
           <Subtitle text={subtitle} />
         </LeadingContainer>
         <Gap $gap={32} />

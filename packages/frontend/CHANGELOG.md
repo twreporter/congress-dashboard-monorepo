@@ -3,6 +3,207 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.22](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.21...@twreporter/congress-dashboard-frontend@1.15.0-beta.22) (2026-12-28)
+
+### Features
+
+- **frontend:** new home page on staging ([0af980c](https://github.com/twreporter/congress-dashboard-monorepo/commit/0af980cce88393beb769c874939e115517f933e6))
+
+# [1.15.0-beta.21](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.20...@twreporter/congress-dashboard-frontend@1.15.0-beta.21) (2026-12-18)
+
+### Bug Fixes
+
+- **frontend:** remove unused mock data ([f61e460](https://github.com/twreporter/congress-dashboard-monorepo/commit/f61e4606ca78524c82e430c331db5cbef1bde5b1))
+
+### Features
+
+- **frontend:** add recent focus and unit entrance APIs, integrate into home page ([ba54609](https://github.com/twreporter/congress-dashboard-monorepo/commit/ba54609c2165b3d5f42a3811c0d3169b6b7946f4))
+- **frontend:** implement home data fetching and recent focus sections ([f3ddf73](https://github.com/twreporter/congress-dashboard-monorepo/commit/f3ddf735fd0611bd199f15afa7de7b19662e0144))
+
+# [1.15.0-beta.20](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.19...@twreporter/congress-dashboard-frontend@1.15.0-beta.20) (2026-12-10)
+
+### Bug Fixes
+
+- **frontend:** enhance following features and UI components ([0b82d81](https://github.com/twreporter/congress-dashboard-monorepo/commit/0b82d81473a64bba3f099e37efbe6b5ae0216624))
+
+# [1.15.0-beta.19](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.18...@twreporter/congress-dashboard-frontend@1.15.0-beta.19) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** replace origin header check with isSameOrigin function ([12b6771](https://github.com/twreporter/congress-dashboard-monorepo/commit/12b6771ad2628b37b17bf22a9b55d220607b802a))
+
+# [1.15.0-beta.18](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.17...@twreporter/congress-dashboard-frontend@1.15.0-beta.18) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** comment for mock data ([ac02676](https://github.com/twreporter/congress-dashboard-monorepo/commit/ac02676ad74af6e48c70656824329532318e01ff))
+
+# [1.15.0-beta.17](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.16...@twreporter/congress-dashboard-frontend@1.15.0-beta.17) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** use staging go api for dev ([f16d481](https://github.com/twreporter/congress-dashboard-monorepo/commit/f16d481ecabf8468fe1f2b2828f623fd05273713))
+
+# [1.15.0-beta.16](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.15...@twreporter/congress-dashboard-frontend@1.15.0-beta.16) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** login widget url ([96c5e7f](https://github.com/twreporter/congress-dashboard-monorepo/commit/96c5e7f5dc87ddba87fe4286111c68a6f6946257))
+
+# [1.15.0-beta.15](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.14...@twreporter/congress-dashboard-frontend@1.15.0-beta.15) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** following people fake href ([a9f4338](https://github.com/twreporter/congress-dashboard-monorepo/commit/a9f433869a3775c42ab8ae8686fef71a112cd797))
+- **frontend:** keep mock data for new home page ([2d70c7f](https://github.com/twreporter/congress-dashboard-monorepo/commit/2d70c7fa7cfdd38f3e69b768dd62feb177ca4d8c))
+
+# [1.15.0-beta.14](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.13...@twreporter/congress-dashboard-frontend@1.15.0-beta.14) (2026-12-02)
+
+### Bug Fixes
+
+- **frontend:** address comment ([ba70563](https://github.com/twreporter/congress-dashboard-monorepo/commit/ba70563448b4d396de6e4c70bfb7f0d99e9b157a))
+- **frontend:** address comment ([2df1e45](https://github.com/twreporter/congress-dashboard-monorepo/commit/2df1e45442e03f6ff0eebb4c6b447f1639944aae))
+
+### Features
+
+- **frontend:** click to following target ([140ede0](https://github.com/twreporter/congress-dashboard-monorepo/commit/140ede08d01ee5a2f948b68b39a38849d5e481b1))
+- **frontend:** empty state for following ([1024c02](https://github.com/twreporter/congress-dashboard-monorepo/commit/1024c023668ac2c6cd4f8f79ec7fea4fc435b7b1))
+- **frontend:** follow combo ([aba90e7](https://github.com/twreporter/congress-dashboard-monorepo/commit/aba90e751eb60a91418b43a0b35fd414edebfafb))
+- **frontend:** following page api ([fae1bca](https://github.com/twreporter/congress-dashboard-monorepo/commit/fae1bcab97bd578b316f5a545bc272c887316f66))
+- **frontend:** following people api ([f3a77f2](https://github.com/twreporter/congress-dashboard-monorepo/commit/f3a77f25bed7794ff1f61644232f8c10d477971a))
+
+# [1.15.0-beta.13](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.12...@twreporter/congress-dashboard-frontend@1.15.0-beta.13) (2026-12-01)
+
+### Bug Fixes
+
+- **frontend:** new home page selected text color ([12ad5d6](https://github.com/twreporter/congress-dashboard-monorepo/commit/12ad5d66c2d2b8b6dffa040c8f616228b098668e))
+
+# [1.15.0-beta.12](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.11...@twreporter/congress-dashboard-frontend@1.15.0-beta.12) (2026-12-01)
+
+### Bug Fixes
+
+- **frontend:** address comment ([5e259cf](https://github.com/twreporter/congress-dashboard-monorepo/commit/5e259cf2ab3937cc2345dfbd4845cceffb35585c))
+
+# [1.15.0-beta.11](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.10...@twreporter/congress-dashboard-frontend@1.15.0-beta.11) (2026-11-27)
+
+### Bug Fixes
+
+- **frontend:** console log env const for test ([aac41bc](https://github.com/twreporter/congress-dashboard-monorepo/commit/aac41bc21d06af5907425e658ea423af1e4c1065))
+
+# [1.15.0-beta.10](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.9...@twreporter/congress-dashboard-frontend@1.15.0-beta.10) (2026-11-26)
+
+### Bug Fixes
+
+- **frontend:** feature toggle ([21ef2f7](https://github.com/twreporter/congress-dashboard-monorepo/commit/21ef2f7914b98b243a9ae51f223ec992422c331e))
+
+# [1.15.0-beta.9](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.8...@twreporter/congress-dashboard-frontend@1.15.0-beta.9) (2026-11-26)
+
+### Bug Fixes
+
+- **frontend:** address comments ([072d732](https://github.com/twreporter/congress-dashboard-monorepo/commit/072d73210ccdd71a47ce5a2a96766c22267f01e3))
+- **frontend:** new home page env file ([34443d1](https://github.com/twreporter/congress-dashboard-monorepo/commit/34443d1b166b439a88efad61bc7278a3d9cedd78))
+
+### Features
+
+- **frontend:** feature toggle ([e2c129d](https://github.com/twreporter/congress-dashboard-monorepo/commit/e2c129d1298b3b3439464fb8927d966a898728bf))
+- **frontend:** new home page ([bf1d124](https://github.com/twreporter/congress-dashboard-monorepo/commit/bf1d124c75dd49233629392b3ad86583b5ebdae7))
+- **frontend:** new home page activities card ([9201035](https://github.com/twreporter/congress-dashboard-monorepo/commit/9201035ad41f1c500e140e46b697c615db8d24b9))
+- **frontend:** new home page recent focus ([b0dcc14](https://github.com/twreporter/congress-dashboard-monorepo/commit/b0dcc145cd28b246cb919503eff81732a7cfdbf7))
+- **frontend:** new home page unit entrance block ([dc51aa8](https://github.com/twreporter/congress-dashboard-monorepo/commit/dc51aa83daee556f7cf26930c2b0e7cb6fd78fb7))
+
+# [1.15.0-beta.8](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.17.0-rc.1...@twreporter/congress-dashboard-frontend@1.15.0-beta.8) (2026-11-25)
+
+### Bug Fixes
+
+- **fronted,cms:** rename favorite to following ([0c01fdf](https://github.com/twreporter/congress-dashboard-monorepo/commit/0c01fdf50624d5ae153d2df00ca5487c80c776c9))
+- **frontend:** address comments ([d03afaa](https://github.com/twreporter/congress-dashboard-monorepo/commit/d03afaa4eea204b513829311bb60a7a23ec0f172))
+- **frontend:** api url to dev env ([f279500](https://github.com/twreporter/congress-dashboard-monorepo/commit/f27950093b9f74d11a952d57375f2bcef01843a9))
+- **frontend:** auth and following filter ([af42129](https://github.com/twreporter/congress-dashboard-monorepo/commit/af421298a1238f2bf661f2796d6dfee387b03d86))
+- **frontend:** enhance Following components with layout and styling improvements ([9cf57ea](https://github.com/twreporter/congress-dashboard-monorepo/commit/9cf57ea975a704e5a98ffc48d17c6defa1f69ed8))
+- **frontend:** following page padding ([5f03934](https://github.com/twreporter/congress-dashboard-monorepo/commit/5f03934a55fdec22caa71e022d70605dc9090653))
+- **frontend:** font family from utils ([91549fb](https://github.com/twreporter/congress-dashboard-monorepo/commit/91549fbf12b1cd5cf630b4e07bc5ef8f3559832d))
+- **frontend:** grid row ([ecfac7e](https://github.com/twreporter/congress-dashboard-monorepo/commit/ecfac7e092e48c3d365197594e5207d038a4cf60))
+- **frontend:** header login styles ([aec6993](https://github.com/twreporter/congress-dashboard-monorepo/commit/aec6993c63a5c1a8369c29fa57ab4ab03fc99213))
+- **frontend:** improve error handling for access token storage ([90bc51d](https://github.com/twreporter/congress-dashboard-monorepo/commit/90bc51dfe4566b8537feb09d23b4e92ac1ac6230))
+- **frontend:** login menu and hamburger menu styled ([394dfec](https://github.com/twreporter/congress-dashboard-monorepo/commit/394dfec46f1d68d91b99c015303ec6ce65c79c0b))
+
+### Features
+
+- **frontend:** account link icon ([4f63350](https://github.com/twreporter/congress-dashboard-monorepo/commit/4f633501366fc3bc0a9f654b1e28d48e2dce5d93))
+- **frontend:** following page ui ([22bba69](https://github.com/twreporter/congress-dashboard-monorepo/commit/22bba691576e74a4abb2b2706f6513fc7fa69421))
+- **frontend:** following tab page ([9a09871](https://github.com/twreporter/congress-dashboard-monorepo/commit/9a098712c68d8dec710a3ae2e5bcb235ab2d36fe))
+- **frontend:** login logic ([7c287d3](https://github.com/twreporter/congress-dashboard-monorepo/commit/7c287d3ec2c58cd77db56f808c979bbb0cc4c08c))
+- **frontend:** member favorite combo api ([f626948](https://github.com/twreporter/congress-dashboard-monorepo/commit/f6269489498c8fc7ca19e8cbbbce1f9828e6742b))
+- **frontend:** separate tab index ([d2e0598](https://github.com/twreporter/congress-dashboard-monorepo/commit/d2e059828c75a33d0fcca9970da800379c574ae1))
+- **frontend:** tab route for following ([a9397c2](https://github.com/twreporter/congress-dashboard-monorepo/commit/a9397c20a77c9a986c549bb723c79e66d2c0bce4))
+- **frontend:** upsert member ([67a5765](https://github.com/twreporter/congress-dashboard-monorepo/commit/67a5765dd48db5494b42d6ef87d5d5291637d163))
+- **frontend:** user email and name and avatar ([df88b45](https://github.com/twreporter/congress-dashboard-monorepo/commit/df88b45566cf14027b280453f7a99f881ec28b11))
+
+# [1.15.0-beta.7](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.6...@twreporter/congress-dashboard-frontend@1.15.0-beta.7) (2026-11-11)
+
+### Bug Fixes
+
+- **frontend:** following page padding ([5f03934](https://github.com/twreporter/congress-dashboard-monorepo/commit/5f03934a55fdec22caa71e022d70605dc9090653))
+
+# [1.15.0-beta.6](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.5...@twreporter/congress-dashboard-frontend@1.15.0-beta.6) (2026-11-06)
+
+**Note:** Version bump only for package @twreporter/congress-dashboard-frontend
+
+# [1.15.0-beta.5](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.4...@twreporter/congress-dashboard-frontend@1.15.0-beta.5) (2026-11-06)
+
+### Bug Fixes
+
+- **frontend:** enhance Following components with layout and styling improvements ([9cf57ea](https://github.com/twreporter/congress-dashboard-monorepo/commit/9cf57ea975a704e5a98ffc48d17c6defa1f69ed8))
+- **frontend:** font family from utils ([91549fb](https://github.com/twreporter/congress-dashboard-monorepo/commit/91549fbf12b1cd5cf630b4e07bc5ef8f3559832d))
+
+# [1.15.0-beta.4](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.3...@twreporter/congress-dashboard-frontend@1.15.0-beta.4) (2026-10-21)
+
+### Bug Fixes
+
+- **frontend:** header login styles ([aec6993](https://github.com/twreporter/congress-dashboard-monorepo/commit/aec6993c63a5c1a8369c29fa57ab4ab03fc99213))
+
+# [1.15.0-beta.3](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.2...@twreporter/congress-dashboard-frontend@1.15.0-beta.3) (2026-10-20)
+
+### Bug Fixes
+
+- **fronted,cms:** rename favorite to following ([0c01fdf](https://github.com/twreporter/congress-dashboard-monorepo/commit/0c01fdf50624d5ae153d2df00ca5487c80c776c9))
+- **frontend:** auth and following filter ([af42129](https://github.com/twreporter/congress-dashboard-monorepo/commit/af421298a1238f2bf661f2796d6dfee387b03d86))
+- **frontend:** grid row ([ecfac7e](https://github.com/twreporter/congress-dashboard-monorepo/commit/ecfac7e092e48c3d365197594e5207d038a4cf60))
+
+### Features
+
+- **frontend:** following page ui ([22bba69](https://github.com/twreporter/congress-dashboard-monorepo/commit/22bba691576e74a4abb2b2706f6513fc7fa69421))
+- **frontend:** following tab page ([9a09871](https://github.com/twreporter/congress-dashboard-monorepo/commit/9a098712c68d8dec710a3ae2e5bcb235ab2d36fe))
+- **frontend:** member favorite combo api ([f626948](https://github.com/twreporter/congress-dashboard-monorepo/commit/f6269489498c8fc7ca19e8cbbbce1f9828e6742b))
+- **frontend:** separate tab index ([d2e0598](https://github.com/twreporter/congress-dashboard-monorepo/commit/d2e059828c75a33d0fcca9970da800379c574ae1))
+- **frontend:** tab route for following ([a9397c2](https://github.com/twreporter/congress-dashboard-monorepo/commit/a9397c20a77c9a986c549bb723c79e66d2c0bce4))
+- **frontend:** upsert member ([67a5765](https://github.com/twreporter/congress-dashboard-monorepo/commit/67a5765dd48db5494b42d6ef87d5d5291637d163))
+
+# [1.15.0-beta.2](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.1...@twreporter/congress-dashboard-frontend@1.15.0-beta.2) (2026-10-20)
+
+### Bug Fixes
+
+- **frontend:** login menu and hamburger menu styled ([394dfec](https://github.com/twreporter/congress-dashboard-monorepo/commit/394dfec46f1d68d91b99c015303ec6ce65c79c0b))
+
+# [1.15.0-beta.1](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.0...@twreporter/congress-dashboard-frontend@1.15.0-beta.1) (2026-09-21)
+
+### Bug Fixes
+
+- **frontend:** api url to dev env ([f279500](https://github.com/twreporter/congress-dashboard-monorepo/commit/f27950093b9f74d11a952d57375f2bcef01843a9))
+
+# [1.15.0-beta.0](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-rc.4...@twreporter/congress-dashboard-frontend@1.15.0-beta.0) (2026-09-15)
+
+### Bug Fixes
+
+- **frontend:** address comments ([d03afaa](https://github.com/twreporter/congress-dashboard-monorepo/commit/d03afaa4eea204b513829311bb60a7a23ec0f172))
+- **frontend:** improve error handling for access token storage ([90bc51d](https://github.com/twreporter/congress-dashboard-monorepo/commit/90bc51dfe4566b8537feb09d23b4e92ac1ac6230))
+
+### Features
+
+- **frontend:** account link icon ([4f63350](https://github.com/twreporter/congress-dashboard-monorepo/commit/4f633501366fc3bc0a9f654b1e28d48e2dce5d93))
+- **frontend:** login logic ([7c287d3](https://github.com/twreporter/congress-dashboard-monorepo/commit/7c287d3ec2c58cd77db56f808c979bbb0cc4c08c))
+- **frontend:** user email and name and avatar ([df88b45](https://github.com/twreporter/congress-dashboard-monorepo/commit/df88b45566cf14027b280453f7a99f881ec28b11))
+
 # [1.17.0-rc.1](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.17.0-rc.0...@twreporter/congress-dashboard-frontend@1.17.0-rc.1) (2026-11-13)
 
 ### Bug Fixes

@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+import { useSearchParams } from 'next/navigation'
 // @twreporter
 import { TabletAndBelow } from '@twreporter/react-components/lib/rwd'
 import { CITY_LABEL } from '@twreporter/congress-dashboard-shared/lib/constants/city'
@@ -25,6 +26,8 @@ import type { CouncilTopicForFilter } from '@/types/council-topic'
 import type { CouncilDistrict } from '@/types/council'
 // hooks
 import useCouncilorData from '@/components/councilor/hook/use-councilor-data'
+// constants
+import { SelectedQuery } from '@/constants/following'
 
 type CouncilorProps = {
   slug: string
@@ -45,6 +48,7 @@ const Councilor: React.FC<CouncilorProps> = ({
   )
 
   const pageTitle = `${councilor.name} 的相關發言與議案`
+  const initialTopicSlug = useSearchParams().get(SelectedQuery.Topic)
 
   return (
     <>
@@ -53,6 +57,12 @@ const Councilor: React.FC<CouncilorProps> = ({
         subtitle={`${CITY_LABEL[councilor.councilMeeting.city]}議會 | 第${
           councilor.councilMeeting.term
         }屆`}
+        followTarget={{
+          kind: 'member',
+          title: councilor.name,
+          type: 'councilMember',
+          targetId: councilorData.id,
+        }}
       >
         <DesktopContainer>
           <DesktopAsideLeft>
@@ -73,6 +83,8 @@ const Councilor: React.FC<CouncilorProps> = ({
                 topics={topics}
                 districtSlug={districtSlug}
                 councilMeetingId={councilor.councilMeeting.id}
+                councilMeetingTerm={councilor.councilMeeting.term}
+                initialTopicSlug={initialTopicSlug}
               />
             </ListContainer>
           </DesktopAsideRight>
@@ -93,6 +105,8 @@ const Councilor: React.FC<CouncilorProps> = ({
                 topics={topics}
                 districtSlug={districtSlug}
                 councilMeetingId={councilor.councilMeeting.id}
+                councilMeetingTerm={councilor.councilMeeting.term}
+                initialTopicSlug={initialTopicSlug}
               />
             </ListContainer>
             <FeedbackBlock eventName="councilor" />

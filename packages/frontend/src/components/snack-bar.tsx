@@ -7,12 +7,14 @@ import { SNACK_BAR_ID } from '@/constants'
 // @twreporter
 import TwSnackBar from '@twreporter/react-components/lib/snack-bar/components/snack-bar'
 import mq from '@twreporter/core/lib/utils/media-query'
+// z-index
+import { ZIndex } from '@/styles/z-index'
 
 const SnackBarContainer = styled.div`
   pointer-events: none;
   position: fixed;
   bottom: 8px;
-  z-index: 1;
+  z-index: ${ZIndex.SnackBar};
   transition: opacity 100ms ease-in-out;
   opacity: 0;
   display: flex;

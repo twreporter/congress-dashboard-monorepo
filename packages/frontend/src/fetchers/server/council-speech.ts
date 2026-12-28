@@ -18,6 +18,7 @@ export const fetchCouncilSpeech = async ({
   const query = `
     query CouncilSpeech($where: CouncilSpeechWhereUniqueInput!) {
       councilSpeech(where: $where) {
+        id
         slug
         date
         title
