@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0-beta.22](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.21...@twreporter/congress-dashboard-frontend@1.15.0-beta.22) (2026-12-28)
+
+### Features
+
+- **frontend:** new home page on staging ([0af980c](https://github.com/twreporter/congress-dashboard-monorepo/commit/0af980cce88393beb769c874939e115517f933e6))
+
 # [1.15.0-beta.21](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.15.0-beta.20...@twreporter/congress-dashboard-frontend@1.15.0-beta.21) (2026-12-18)
 
 ### Bug Fixes
