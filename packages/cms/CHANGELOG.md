@@ -3,6 +3,58 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.10.0-beta.2](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.10.0-beta.1...@twreporter/congress-dashboard-cms@1.10.0-beta.2) (2026-12-18)
+
+### Features
+
+- **cms:** add recent congress and council topics queries and resolvers ([9a37bc4](https://github.com/twreporter/congress-dashboard-monorepo/commit/9a37bc41f93bdc89fcfa966db9660028bf2103f2))
+
+# [1.10.0-beta.1](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.13.0-rc.0...@twreporter/congress-dashboard-cms@1.10.0-beta.1) (2026-11-25)
+
+### Bug Fixes
+
+- **cms:** member following topic ([e21a08e](https://github.com/twreporter/congress-dashboard-monorepo/commit/e21a08ec47ca7345643c7084d6de25d6a976696a))
+- **fronted,cms:** rename favorite to following ([0c01fdf](https://github.com/twreporter/congress-dashboard-monorepo/commit/0c01fdf50624d5ae153d2df00ca5487c80c776c9))
+
+### Features
+
+- **cms:** follow multi term ([a63dbb9](https://github.com/twreporter/congress-dashboard-monorepo/commit/a63dbb9694e695b9fee19f4dd700f63a32de2a44))
+- **cms:** member favorite combo ([d34d03c](https://github.com/twreporter/congress-dashboard-monorepo/commit/d34d03c3787f06c7d91aa2ae35208a1e2dc9ea0e))
+- **cms:** member list ([ba02b22](https://github.com/twreporter/congress-dashboard-monorepo/commit/ba02b22925eee9d322f945e87ffe7426651f5787))
+
+# [1.10.0-beta.0](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.10.0-rc.4...@twreporter/congress-dashboard-cms@1.10.0-beta.0) (2026-10-20)
+
+### Bug Fixes
+
+- **cms:** member following topic ([e21a08e](https://github.com/twreporter/congress-dashboard-monorepo/commit/e21a08ec47ca7345643c7084d6de25d6a976696a))
+- **fronted,cms:** rename favorite to following ([0c01fdf](https://github.com/twreporter/congress-dashboard-monorepo/commit/0c01fdf50624d5ae153d2df00ca5487c80c776c9))
+
+### Features
+
+- **cms:** follow multi term ([a63dbb9](https://github.com/twreporter/congress-dashboard-monorepo/commit/a63dbb9694e695b9fee19f4dd700f63a32de2a44))
+- **cms:** member favorite combo ([d34d03c](https://github.com/twreporter/congress-dashboard-monorepo/commit/d34d03c3787f06c7d91aa2ae35208a1e2dc9ea0e))
+- **cms:** member list ([ba02b22](https://github.com/twreporter/congress-dashboard-monorepo/commit/ba02b22925eee9d322f945e87ffe7426651f5787))
+
+# [1.13.0-rc.0](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.12.1-rc.0...@twreporter/congress-dashboard-cms@1.13.0-rc.0) (2026-11-13)
+
+### Bug Fixes
+
+- **root:** aggregate councilor latest speech dates ([7733d16](https://github.com/twreporter/congress-dashboard-monorepo/commit/7733d16caba266cfa4e2026f10dfdace582944c9))
+
+### Features
+
+- configure deployments for lawmaker project ([b7402ec](https://github.com/twreporter/congress-dashboard-monorepo/commit/b7402ec46e1d87ea9dd86cb1bd86a6afe6522c3a))
+
+## [1.12.1-rc.0](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.12.0...@twreporter/congress-dashboard-cms@1.12.1-rc.0) (2026-11-10)
+
+### Bug Fixes
+
+- **cms:** add index for council meeting city ([e1de184](https://github.com/twreporter/congress-dashboard-monorepo/commit/e1de184fe98462db0cca62bfd38717eed41ec48d))
+
+# [1.12.0](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.12.0-rc.0...@twreporter/congress-dashboard-cms@1.12.0) (2026-11-06)
+
+**Note:** Version bump only for package @twreporter/congress-dashboard-cms
+
 # [1.12.0-rc.0](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.11.2...@twreporter/congress-dashboard-cms@1.12.0-rc.0) (2026-11-05)
 
 ### Features

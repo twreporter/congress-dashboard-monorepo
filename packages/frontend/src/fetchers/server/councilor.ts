@@ -83,6 +83,7 @@ export const fetchCouncilor = async ({
   const query = `
     query CouncilMembers($where: CouncilMemberWhereInput!) {
       councilMembers(where: $where) {
+        id
         speechCount
         councilor {
           name

@@ -2,6 +2,7 @@ import type { KeystoneImage } from '@/types'
 
 // todo: check summary type string | string[]
 export type BillFromRes = {
+  id: string
   slug: string
   date: string
   title: string

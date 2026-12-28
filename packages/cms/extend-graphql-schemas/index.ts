@@ -1,6 +1,14 @@
 import type { GraphQLSchema } from 'graphql'
 import { mergeSchemas } from '@graphql-tools/schema'
 import {
+  recentCongressTopicsTypeDefs,
+  recentCongressTopicsResolver,
+} from './recent-congress-topics'
+import {
+  recentCouncilTopicsTypeDefs,
+  recentCouncilTopicsResolver,
+} from './recent-council-topics'
+import {
   topNTopicsOfLegislatorsTypeDefs,
   topNTopicsOfLegislatorsResolver,
 } from './top-n-topics-of-legislators'
@@ -23,12 +31,16 @@ const extendGraphqlSchema = (baseSchema: GraphQLSchema) => {
     typeDefs: [
       topNTopicsOfLegislatorsTypeDefs,
       topicsOrderBySpeechCountTypeDefs,
+      recentCongressTopicsTypeDefs,
+      recentCouncilTopicsTypeDefs,
       councilTopicsOrderByWorkTypeDefs,
       topNTopicsOfCouncilorsTypeDefs,
     ],
     resolvers: [
       topNTopicsOfLegislatorsResolver,
       topicsOrderBySpeechCountResolver,
+      recentCongressTopicsResolver,
+      recentCouncilTopicsResolver,
       councilTopicsOrderByWorkResolver,
       topNTopicsOfCouncilorsResolver,
     ],

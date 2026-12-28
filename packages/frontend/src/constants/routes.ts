@@ -1,5 +1,6 @@
 export const InternalRoutes = {
-  Home: '/congress',
+  Home: '/',
+  Congress: '/congress',
   About: '/about',
   Legislator: '/congress/lawmaker',
   Topic: '/congress/topic',
@@ -12,6 +13,8 @@ export const InternalRoutes = {
   Councilor: (districtSlug: string) => `/council/${districtSlug}/lawmaker`,
   // council topic routes: /council/<region>/topic/:slug
   CouncilTopic: (districtSlug: string) => `/council/${districtSlug}/topic`,
+  Following: '/following',
+  Login: '/login',
 }
 
 export enum ExternalRoutes {
