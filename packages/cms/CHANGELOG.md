@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.13.0](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.12.0...@twreporter/congress-dashboard-cms@1.13.0) (2026-12-30)
+
+### Features
+
+- configure deployments for lawmaker project ([7fe4ec6](https://github.com/twreporter/congress-dashboard-monorepo/commit/7fe4ec61cd843ca87301eeee1fd88b6fb4fed8e5))
+
 # [1.12.0](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-cms@1.12.0-rc.0...@twreporter/congress-dashboard-cms@1.12.0) (2026-11-06)
 
 **Note:** Version bump only for package @twreporter/congress-dashboard-cms
