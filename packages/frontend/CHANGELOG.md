@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.5](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.16.4...@twreporter/congress-dashboard-frontend@1.16.5) (2026-12-30)
+
+### Bug Fixes
+
+- **frontend:** remove ten year donation box ([fade2fb](https://github.com/twreporter/congress-dashboard-monorepo/commit/fade2fbdb026736b0eabeb29f1d6fd67ab893b9e))
+
 ## [1.16.4](https://github.com/twreporter/congress-dashboard-monorepo/compare/@twreporter/congress-dashboard-frontend@1.16.3...@twreporter/congress-dashboard-frontend@1.16.4) (2026-12-30)
 
 **Note:** Version bump only for package @twreporter/congress-dashboard-frontend
