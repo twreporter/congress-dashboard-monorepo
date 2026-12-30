@@ -10,7 +10,6 @@ import {
 import { Report, Video } from '@twreporter/react-components/lib/icon'
 import mq from '@twreporter/core/lib/utils/media-query'
 import { P1 } from '@twreporter/react-components/lib/text/paragraph'
-import { TEN_YEAR_ANNIVERSARY } from '@twreporter/core/lib/constants/feature-flag'
 import { colorGrayscale } from '@twreporter/core/lib/constants/color'
 // styles
 import {
@@ -47,7 +46,6 @@ import SpeechMobileToolbar from '@/components/general-article/mobile-toolbar'
 import IconButton from '@/components/button/icon-button'
 import CustomPillButton from '@/components/button/pill-button'
 import DonationBox from '@/components/about/donation-box'
-import NewDonationBox from '@/components/about/new-donation-box'
 // context
 import { useScrollContext } from '@/contexts/scroll-context'
 // type
@@ -80,7 +78,7 @@ const TabletAndBelowWithFlex = styled(TabletAndBelow)`
 // constants
 const releaseBranch = process.env.NEXT_PUBLIC_RELEASE_BRANCH
 const intersectionThreshold = 0.5
-const Donation = TEN_YEAR_ANNIVERSARY ? NewDonationBox : DonationBox
+const Donation = DonationBox
 
 type SpeechPageProps = {
   speech: SpeechFromRes
