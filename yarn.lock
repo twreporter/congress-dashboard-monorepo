@@ -8412,9 +8412,9 @@ __metadata:
     "@storybook/react": "npm:^8.5.1"
     "@storybook/test": "npm:^8.5.1"
     "@twreporter/congress-dashboard-shared": "npm:^0.3.1"
-    "@twreporter/core": "npm:^1.28.0"
-    "@twreporter/react-article-components": "npm:^2.7.1"
-    "@twreporter/react-components": "npm:^9.10.0"
+    "@twreporter/core": "npm:^1.30.0"
+    "@twreporter/react-article-components": "npm:^2.10.7"
+    "@twreporter/react-components": "npm:^9.13.3"
     "@types/lodash": "npm:^4"
     "@types/node": "npm:^20"
     "@types/react": "npm:^19"
@@ -8451,15 +8451,15 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@twreporter/core@npm:^1.28.0":
-  version: 1.28.0
-  resolution: "@twreporter/core@npm:1.28.0"
+"@twreporter/core@npm:^1.30.0":
+  version: 1.30.0
+  resolution: "@twreporter/core@npm:1.30.0"
   dependencies:
     lodash: "npm:^4.0.0"
     prop-types: "npm:^15.0.0"
     styled-components: "npm:^6.0.0"
     stylis: "npm:^4.0.0"
-  checksum: 10c0/0bf73ce222f9b6fc511c335b31cfcedee1259caf9257501b209acd3b0ab313c2fa584edd5748de6049db0dce340181ac118525505bf83f116f3baacf0b247cd9
+  checksum: 10c0/367edab8969cd27edaf4543dde4080cda7dfca734aa06031401462b5302a7ac6d517dd258acca5d499d59299be691bb10945253145f7689b5f2798a78681984c
   languageName: node
   linkType: hard
 
@@ -8472,14 +8472,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@twreporter/react-article-components@npm:^2.7.1":
-  version: 2.7.1
-  resolution: "@twreporter/react-article-components@npm:2.7.1"
+"@twreporter/react-article-components@npm:^2.10.7":
+  version: 2.10.7
+  resolution: "@twreporter/react-article-components@npm:2.10.7"
   dependencies:
-    "@twreporter/core": "npm:^1.28.0"
-    "@twreporter/react-components": "npm:^9.10.0"
-    "@twreporter/redux": "npm:^8.4.2"
-    "@twreporter/universal-header": "npm:^3.2.1"
+    "@twreporter/core": "npm:^1.30.0"
+    "@twreporter/react-components": "npm:^9.13.3"
+    "@twreporter/redux": "npm:^8.7.1"
+    "@twreporter/universal-header": "npm:^3.3.6"
     howler: "npm:^2.2.3"
     isomorphic-dompurify: "npm:^2.26.0"
     lodash: "npm:^4.17.11"
@@ -8491,16 +8491,16 @@ __metadata:
     smooth-scroll: "npm:16.1.3"
     styled-components: "npm:^6.0.0"
     stylis: "npm:^4.0.0"
-  checksum: 10c0/0ad8d00330aa56abdabfbfef7ccd75fa2b8f8c42c38b19a710dd0dbfabd7612c08374f0cf9f968cd574efdbc2c5a4b6d745b37a7f6dc248f6530b16a2ff4d3c1
+  checksum: 10c0/7cb644e74202d64e2cd56afe499f8ef6dc0bded025347c9af2695fe1f00bade5337d40e684f6d343334bd7dcc44431bf130c2d18dd6fa9fbd5e4e5e796c473fd
   languageName: node
   linkType: hard
 
-"@twreporter/react-components@npm:^9.10.0":
-  version: 9.10.0
-  resolution: "@twreporter/react-components@npm:9.10.0"
+"@twreporter/react-components@npm:^9.13.3":
+  version: 9.13.3
+  resolution: "@twreporter/react-components@npm:9.13.3"
   dependencies:
-    "@twreporter/core": "npm:^1.28.0"
-    "@twreporter/redux": "npm:^8.4.2"
+    "@twreporter/core": "npm:^1.30.0"
+    "@twreporter/redux": "npm:^8.7.1"
     fontfaceobserver-es: "npm:^3.3.3"
     hoist-non-react-statics: "npm:^2.3.1"
     lodash: "npm:^4.0.0"
@@ -8513,16 +8513,16 @@ __metadata:
     react-waypoint: "npm:^10.3.0"
     styled-components: "npm:^6.0.0"
     stylis: "npm:^4.0.0"
-  checksum: 10c0/25bb71665f7db4dd547f50b8b53b980f43408b1805ec0eef0efc8652bb7a0e165686b459a1aef227e2f88632195beb75f569a526f4bcf50f7bf298a00b69a300
+  checksum: 10c0/b4db8e70b59c9fd43206fb9692adec1c05c2aede27ded01d8e571194fad309cd88c027bc976b9ba214372643f061ad08ee4cc56f5e75aa2001abd19a59882716
   languageName: node
   linkType: hard
 
-"@twreporter/redux@npm:^8.4.2":
-  version: 8.4.2
-  resolution: "@twreporter/redux@npm:8.4.2"
+"@twreporter/redux@npm:^8.7.1":
+  version: 8.7.1
+  resolution: "@twreporter/redux@npm:8.7.1"
   dependencies:
     "@reduxjs/toolkit": "npm:^2.2.5"
-    "@twreporter/core": "npm:^1.28.0"
+    "@twreporter/core": "npm:^1.30.0"
     axios: "npm:^0.19.0"
     es6-error: "npm:^4.0.2"
     humps: "npm:^0.6.0"
@@ -8534,18 +8534,18 @@ __metadata:
     react: "npm:^18.2.0"
     redux: "npm:^5.0.1"
     redux-thunk: "npm:^3.1.0"
-  checksum: 10c0/853789eb74d69fa78635f2c866362106111773dc7033fb3086893f420989f53cd3962aaac8233695bfb65a7404003bb414850634b6ed1841ddadee7a3492c11e
+  checksum: 10c0/9c133c9309aff7a0001969c7390da41a3928946e729d473230d3bbff684c9ee7e04a76cfc16a5f6a5dfb1da2f0a817e80efb3e970c49391c161dd1b8bfceea4e
   languageName: node
   linkType: hard
 
-"@twreporter/universal-header@npm:^3.2.1":
-  version: 3.2.1
-  resolution: "@twreporter/universal-header@npm:3.2.1"
+"@twreporter/universal-header@npm:^3.3.6":
+  version: 3.3.6
+  resolution: "@twreporter/universal-header@npm:3.3.6"
   dependencies:
     "@material-symbols/svg-400": "npm:^0.27.2"
     "@reduxjs/toolkit": "npm:^2.2.5"
-    "@twreporter/core": "npm:^1.28.0"
-    "@twreporter/react-components": "npm:^9.10.0"
+    "@twreporter/core": "npm:^1.30.0"
+    "@twreporter/react-components": "npm:^9.13.3"
     lodash: "npm:^4.17.11"
     prop-types: "npm:^15.6.2"
     querystring: "npm:^0.2.0"
@@ -8557,7 +8557,7 @@ __metadata:
     redux-thunk: "npm:^3.1.0"
     styled-components: "npm:^6.0.0"
     stylis: "npm:^4.0.0"
-  checksum: 10c0/65d4e7328b365ac69c17c13ab1ea5c3d3d2cb64351001329782d0792922d0e50208405d1c50f487e2c1900ea24314854e4a9dfe5c7aed1b555e7263ca053106a
+  checksum: 10c0/b1820ded2a0326b21ffe40a9fdfb970980e55172a90cece21222fc2dbadc11f32be5413ff5a16815860e9c51be0bb1599c7df7f602250fe7fa84d1ca00266674
   languageName: node
   linkType: hard
 
